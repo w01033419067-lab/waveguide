@@ -1435,8 +1435,16 @@ details.qa .a .where:hover{background:var(--brand-50); color:var(--brand-600);}
             <div class="head"><span>칸</span><span>넣을 것</span></div>
             <div><span class="if"><b>유선동판 명의자</b></span><span class="then">이미 등록한 <b>유선 고객의 고객명</b> <span class="muted">· 양식에 적으면 자동 · 비어 있으면 <span class="t" style="background:#fff4e6;color:#b45309;border:1px solid #d9a066">노란 테두리</span></span></span></div>
             <div><span class="if"><b>속성</b></span><span class="then">필요할 때 속성값 <span class="muted">(예: 동판 · OSS · 도매 · 소매 등)</span></span></div>
-            <div><span class="if"><b>옵션</b></span><span class="then">어떤 유선상품과의 동판인지 <span class="v">동판-○○</span> 또는 <span class="v">가족동판</span></span></div>
+            <div><span class="if"><b>옵션</b></span><span class="then">어떤 유선상품과의 동판인지 <span class="v">동판-○○</span> 또는 <span class="v">가족동판</span> <span class="muted">· KT는 아래 표대로</span></span></div>
             <div><span class="if"><b>약정 · 할인탭</b></span><span class="then">통신사마다 다름 — 요금제군 · 결합 · 약정기간 등 <span class="muted">· 양식의 요금제 · 선택약정 · 결합종류를 보고</span></span></div>
+          </div>
+          <div class="rule" style="margin-top:12px;">
+            <div class="head"><span>KT 유심 — 이럴 땐</span><span>옵션 탭</span></div>
+            <div><span class="if">유선 접수 없이 <b>유심만 단독</b></span><span class="then"><span class="v">단판</span></span></div>
+            <div><span class="if"><b>유심1 (메인 유심)</b></span><span class="then">유선상품에 맞는 <b>메인 동판</b> 탭 <span class="muted">(예: 동판-1G+TV(모든G↑))</span></span></div>
+            <div><span class="if"><b>가족 유심</b> (메인 유심 외)</span><span class="then">개수에 따라 <span class="v">가족동판1</span> · <span class="v">가족동판2</span> · <span class="v">가족동판3↑</span> <span class="muted">· 메인을 뺀 3번째 가족 유심부터는 전부 가족동판3</span></span></div>
+            <div><span class="if">메인 유선이 <b>TV 없이 인터넷만</b></span><span class="then">가족 유심은 <b>모두</b> <span class="v">가족동판(UI)</span></span></div>
+            <div><span class="if"><b>U결합</b> 탭</span><span class="then" style="color:var(--danger-ink)"><b>사용하지 않습니다</b></span></div>
           </div>
           <div class="co co-info"><svg class="ic"><use href="#i-info"/></svg><div><b>자동으로 채워지는 것</b> — 가입통신사 모바일 · 지역 MNP · 셋트 단독 · 상품(고른 통신사) · 본인인증 1.미인증 · 현금(■사은품) · 지급처 웨이브넷지급(유치자지급이면 눌러서 변경) · 주소(■유심수령주소) · 인증통신사(기존통신사) · 회사(접속한 아이디의 소속 협력점)</div></div>
         </div>
@@ -1446,6 +1454,8 @@ details.qa .a .where:hover{background:var(--brand-50); color:var(--brand-600);}
           <div class="qas">
             <details class="qa"><summary><span class="q">Q</span>"채워야 등록됩니다 상품옵션"이 떠요.<svg class="ic chev"><use href="#i-down"/></svg></summary>
               <div class="a">상품 줄의 <b>옵션</b>을 아직 고르지 않은 것입니다. 유선상품과 연계된 <b>동판-○○</b> 또는 <b>가족동판</b>을 고르고, 약정 · 할인탭도 함께 골라 주세요.</div></details>
+            <details class="qa"><summary><span class="q">Q</span>KT 유심은 옵션 탭을 뭘로 골라요?<svg class="ic chev"><use href="#i-down"/></svg></summary>
+              <div class="a">유선 없이 <b>유심만 단독</b>이면 <b>단판</b>, <b>메인 유심(유심1)</b>은 유선상품에 맞는 <b>메인 동판</b> 탭(예: 동판-1G+TV(모든G↑))입니다. <b>가족 유심</b>은 개수에 따라 <b>가족동판1 · 2 · 3</b>이고, 메인을 뺀 3번째 가족 유심부터는 전부 <b>가족동판3</b>입니다. 메인 유선에 <b>TV 없이 인터넷만</b> 있으면 가족 유심은 모두 <b>가족동판(UI)</b>입니다. <b>U결합</b> 탭은 사용하지 않습니다.</div></details>
             <details class="qa"><summary><span class="q">Q</span>고객명 옆에 "이미 등록됨"이 떠요.<svg class="ic chev"><use href="#i-down"/></svg></summary>
               <div class="a">유심은 유선을 먼저 등록한 뒤 등록하므로, <b>같은 고객명의 유선 고객이 이미 있어서</b> 뜨는 표시입니다. 정상이니 그대로 진행하세요.</div></details>
             <details class="qa"><summary><span class="q">Q</span>유선동판 명의자는 왜 적어요?<svg class="ic chev"><use href="#i-down"/></svg></summary>
@@ -1477,7 +1487,7 @@ details.qa .a .where:hover{background:var(--brand-50); color:var(--brand-600);}
           <h2>등록 전 대조 <small>이 4가지만</small></h2>
           <div class="check" data-check>
             <label class="ck"><input type="checkbox"><span><b>유선동판 명의자</b>가 유선 고객명과 똑같나요?</span></label>
-            <label class="ck"><input type="checkbox"><span><b>옵션</b>이 맞나요? <span class="muted">동판-○○ / 가족동판</span></span></label>
+            <label class="ck"><input type="checkbox"><span><b>옵션</b>이 맞나요? <span class="muted">동판-○○ / 가족동판 · KT 단독은 단판, U결합 사용 X</span></span></label>
             <label class="ck"><input type="checkbox"><span><b>약정 · 할인탭</b>이 양식과 맞나요?</span></label>
             <label class="ck"><input type="checkbox"><span><b>현금 · 지급처</b>가 맞나요? <span class="muted">유치자지급이면 눌러서 변경</span></span></label>
             <div class="check-f"><span class="meter"><i></i></span><span class="cnt">0 / 4 확인</span><button type="button">전체 해제</button></div>
@@ -1489,7 +1499,7 @@ details.qa .a .where:hover{background:var(--brand-50); color:var(--brand-600);}
           <div class="check" data-check>
             <label class="ck"><input type="checkbox"><span><b>유선</b>을 먼저 등록했나요?</span></label>
             <label class="ck"><input type="checkbox"><span><b>유선동판 명의자</b>가 유선 고객명과 똑같나요? <span class="muted">양식에 적으면 자동 · 비어 있으면 노란 칸</span></span></label>
-            <label class="ck"><input type="checkbox"><span><b>옵션</b>이 맞나요? <span class="muted">동판-○○ / 가족동판</span></span></label>
+            <label class="ck"><input type="checkbox"><span><b>옵션</b>이 맞나요? <span class="muted">동판-○○ / 가족동판 · KT 단독은 단판, U결합 사용 X</span></span></label>
             <label class="ck"><input type="checkbox"><span><b>약정 · 할인탭</b>이 양식의 요금제 · 선택약정 · 결합종류와 맞나요?</span></label>
             <label class="ck"><input type="checkbox"><span><b>현금 · 지급처</b>가 맞나요? <span class="muted">지급처 기본 웨이브넷지급 · 유치자지급이면 눌러서 변경</span></span></label>
             <label class="ck"><input type="checkbox"><span><b>납부</b>가 맞나요? <span class="muted">지로납부로 보이면 자동이체가 빈 것</span></span></label>
@@ -1972,10 +1982,18 @@ details.qa .a .where:hover{background:var(--brand-50); color:var(--brand-600);}
           <div class="fields two">
             <div class="f"><div class="f-n">회사 / 정책</div><div class="f-v"><span class="v b">모바일</span> · <span class="v">단독</span> · 정책구분 <span class="v">MNP</span></div></div>
             <div class="f"><div class="f-n">1. 상품선택</div><div class="f-v">통신사 선택 <span class="muted">(KT / SKT / LG 등)</span></div></div>
-            <div class="f"><div class="f-n">2. 상품옵션</div><div class="f-v">동판 또는 가족동판 — 유선상품과 연계된 <b>"동판-○○"</b></div></div>
+            <div class="f"><div class="f-n">2. 상품옵션</div><div class="f-v">동판 또는 가족동판 — 유선상품과 연계된 <b>"동판-○○"</b> <span class="muted">· 아래 표 참고</span></div></div>
             <div class="f"><div class="f-n">3. 약정선택</div><div class="f-v">결합종류</div></div>
             <div class="f"><div class="f-n">4. 할인탭</div><div class="f-v">요금제 구간 <span class="muted">(통합)37↓ / (통합)55↑ / (통합)69↑ / (통합)90↑</span></div></div>
             <div class="f"><div class="f-n">5. 부가서비스</div><div class="f-v">1회선 동판 <span class="v">없음</span> · 2회선 가족동판 <span class="v">UuIT</span> · 3회선 가족동판 <span class="v">UuuIT</span> · 3회선 초과 <span class="v">추가3회선↑</span></div></div>
+          </div>
+          <div class="rule" style="margin-top:12px;">
+            <div class="head"><span>KT 유심 — 이럴 땐</span><span>옵션 탭</span></div>
+            <div><span class="if">유선 접수 없이 <b>유심만 단독</b></span><span class="then"><span class="v">단판</span></span></div>
+            <div><span class="if"><b>유심1 (메인 유심)</b></span><span class="then">유선상품에 맞는 <b>메인 동판</b> 탭 <span class="muted">(예: 동판-1G+TV(모든G↑))</span></span></div>
+            <div><span class="if"><b>가족 유심</b> (메인 유심 외)</span><span class="then">개수에 따라 <span class="v">가족동판1</span> · <span class="v">가족동판2</span> · <span class="v">가족동판3↑</span> <span class="muted">· 메인을 뺀 3번째 가족 유심부터는 전부 가족동판3</span></span></div>
+            <div><span class="if">메인 유선이 <b>TV 없이 인터넷만</b></span><span class="then">가족 유심은 <b>모두</b> <span class="v">가족동판(UI)</span></span></div>
+            <div><span class="if"><b>U결합</b> 탭</span><span class="then" style="color:var(--danger-ink)"><b>사용하지 않습니다</b></span></div>
           </div>
           <div class="ex" style="margin-top:12px;">
             <div class="ex-h"><span class="cr usim">유심동판</span>예시 <span class="muted">· KT 1G+TV모든G 유선에 유심동판 추가</span></div>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>[검토용] 입금요청 · 웹전산 사용설명서</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png">
+<link rel="stylesheet" href="../../assets/fonts/pretendard/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="manual.css">
+<script>if(new URLSearchParams(location.search).get('view')==='panel')document.documentElement.className='panel';</script>
+</head>
+<body data-page="pay">
+<div class="sample"><span><b>검토용</b> 사용설명서입니다. 아직 협력점에 공개되지 않았습니다.</span> <a href="demo.html">웹전산에 실린 모습 예시</a></div>
+<header class="top">
+  <button class="menu" type="button" aria-expanded="false" aria-controls="toc">목차</button>
+  <a class="name" href="index.html">웹전산 사용설명서</a><span class="for">협력점용</span>
+  <div class="find"><input id="q" type="search" placeholder="칸 이름, 화면 문구로 찾기" aria-label="사용설명서 검색" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="res"><ul id="res" role="listbox" hidden></ul></div>
+  <a class="full" href="index.html" target="_blank" rel="noopener">전체 설명서</a>
+</header>
+<nav class="jump" aria-label="이 화면 설명"></nav>
+<div class="wrap">
+  <nav class="toc" id="toc" aria-label="목차"><h2>1. 시작하기</h2><ul><li><a href="start.html">기본 흐름과 용어</a></li></ul><h2>2. 고객등록</h2><ul><li><a href="auto.html">자동 고객등록 (유선)</a></li><li><a href="usim.html">자동 고객등록 (유심동판)</a></li><li><a href="manual.html">고객등록 (수동)</a></li></ul><h2>3. 개인 고객관리</h2><ul><li><a href="list.html">고객 목록</a></li><li><a href="history.html">이력등록</a></li><li><a href="pay.html" class="cur" aria-current="page">입금요청</a><ul><li><a href="#parts">화면 구성</a></li><li><a href="#steps">사용 순서</a></li><li><a href="#when">언제 요청하나요</a></li><li><a href="#trouble">이럴 땐</a></li></ul></li></ul><h2>4. 조회 · 기타</h2><ul><li><a href="avail.html">인터넷 가용조회</a></li><li><a href="report.html">오류신고</a></li></ul><h2>부록</h2><ul><li><a href="forms.html">접수양식 모음</a></li><li><a href="carriers.html">통신사별 기준표</a></li><li><a href="messages.html">알림 문구별 해결법</a></li><li><a href="changes.html">변경 이력</a></li></ul></nav>
+  <main class="doc" id="top">
+<p class="where">3. 개인 고객관리</p><h1>입금요청</h1><p class="lead">체크한 고객의 사은품 입금을 웨이브넷에 요청하는 버튼입니다. 이력등록이나 청약톡방 요청은 따로 하지 않아도 됩니다.</p><dl class="meta"><dt>메뉴 위치</dt><dd>고객관리 › 개인 고객관리 › 목록 아래 <span class="btn">입금요청(협력점)</span></dd></dl><section id="parts"><h2>화면 구성</h2>
+<div class="shot" style="max-width:1368px"><img src="../../assets/auto/pay-request.png" width="1368" height="282" alt="개인 고객관리 목록. 사은품 금액 450,000원이 적힌 인터넷 줄만 체크된 상태"><span class="pin no" data-n="1" style="left:3.5%;top:42.9%">1</span><span class="pin no" data-n="2" style="left:82.2%;top:42.9%">2</span><span class="pin no" data-n="3" style="left:32.2%;top:93.3%">3</span><span class="pin no" data-n="4" style="left:68.2%;top:0.5%">4</span><button class="open" type="button" aria-label="그림 크게 보기"></button></div>
+<table class="parts"><thead><tr><th><span class="sr">번호</span></th><th>이름</th><th>하는 일</th></tr></thead><tbody>
+<tr data-n="1"><td><span class="no">1</span></td><th scope="row">선택</th><td>사은품 금액이 적힌 줄만 체크합니다.</td></tr>
+<tr data-n="2"><td><span class="no">2</span></td><th scope="row">현금</th><td>사은품 금액이 있는 줄입니다.</td></tr>
+<tr data-n="3"><td><span class="no">3</span></td><th scope="row">입금요청(협력점)</th><td>누르면 요청됩니다.</td></tr>
+<tr data-n="4"><td><span class="no">4</span></td><th scope="row">개통상태</th><td>개통완료가 아니면 개통확인요청이 함께 들어갑니다.</td></tr>
+</tbody></table>
+</section>
+<section id="steps"><h2>사용 순서</h2>
+<ol class="plain">
+<li>사은품 금액이 적힌 줄만 체크합니다. 유선은 인터넷 줄, 유심동판은 모바일 줄입니다.</li>
+<li>맨 아래 <span class="btn">입금요청(협력점)</span>을 누릅니다.</li></ol>
+</section>
+<section id="when"><h2>언제 요청하나요</h2>
+<table class="two"><thead><tr><th>상황</th><th>할 일</th></tr></thead><tbody>
+<tr id="when-1"><th scope="row">기본 입금</th><td>요청하지 않습니다. 개통완료 다음 영업일 오후 7시에 일괄 지급됩니다.</td></tr>
+<tr id="when-2"><th scope="row">개통 당일에 입금받을 때</th><td>개통완료 고객만, <b>오후 6시 전</b>에 입금요청(협력점)을 누릅니다.</td></tr>
+<tr id="when-3"><th scope="row">그 밖의 사은품 입금 요청</th><td>입금요청(협력점)을 누릅니다.</td></tr>
+<tr id="when-4"><th scope="row">금액, 계좌, 지급처를 바꿀 때</th><td><a href="history.html#which">이력등록 사은품요청</a>으로 남깁니다.</td></tr>
+</tbody></table>
+</section>
+<section id="trouble"><h2>이럴 땐</h2>
+<table class="trouble"><thead><tr><th>이럴 때</th><th>이유</th><th>할 일</th></tr></thead><tbody>
+<tr id="trouble-1"><th scope="row">개통완료 전에 입금요청을 누름</th><td data-l="이유">개통확인요청이 자동으로 함께 들어갑니다.</td><td data-l="할 일">따로 할 일은 없습니다.</td></tr>
+<tr id="trouble-2"><th scope="row">주말 · 공휴일 입금</th><td data-l="이유">영업일에만 입금합니다.</td><td data-l="할 일">금요일 개통 고객은 당일입금을 요청하지 않으면 월요일 오후 7시경 입금됩니다.</td></tr>
+</tbody></table>
+</section>
+
+<nav class="pn" aria-label="이전 · 다음"><a href="history.html"><small>이전</small>이력등록</a><a class="nx" href="avail.html"><small>다음</small>인터넷 가용조회</a></nav>
+    <p class="foot">2026년 12월 화면 기준</p>
+  </main>
+</div>
+<dialog id="zoom" aria-label="그림 크게 보기"><div class="bar"><span></span><button type="button">닫기</button></div></dialog>
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

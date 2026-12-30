@@ -41,7 +41,7 @@ button{font:inherit; cursor:pointer;} :focus-visible{outline:2px solid #1d5fd1; 
   var q = document.querySelector('.q'), p = document.getElementById('pane'), x = document.querySelector('.x');
   function set(open){
     if(open && !p.querySelector('iframe')){
-      var f = document.createElement('iframe'); f.title = '자동 고객등록 사용설명서'; f.src = 'index.html?view=panel'; p.insertBefore(f, x);
+      var f = document.createElement('iframe'); f.title = '자동 고객등록 사용설명서'; f.src = 'auto.html?view=panel'; p.insertBefore(f, x);
     }
     p.hidden = !open; q.setAttribute('aria-expanded', open);
   }

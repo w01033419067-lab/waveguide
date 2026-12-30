@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>[검토용] 자동 고객등록 (유심동판) · 웹전산 사용설명서</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png">
+<link rel="stylesheet" href="../../assets/fonts/pretendard/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="manual.css">
+<script>if(new URLSearchParams(location.search).get('view')==='panel')document.documentElement.className='panel';</script>
+</head>
+<body data-page="usim">
+<div class="sample"><span><b>검토용</b> 사용설명서입니다. 아직 협력점에 공개되지 않았습니다.</span> <a href="demo.html">웹전산에 실린 모습 예시</a></div>
+<header class="top">
+  <button class="menu" type="button" aria-expanded="false" aria-controls="toc">목차</button>
+  <a class="name" href="index.html">웹전산 사용설명서</a><span class="for">협력점용</span>
+  <div class="find"><input id="q" type="search" placeholder="칸 이름, 화면 문구로 찾기" aria-label="사용설명서 검색" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="res"><ul id="res" role="listbox" hidden></ul></div>
+  <a class="full" href="index.html" target="_blank" rel="noopener">전체 설명서</a>
+</header>
+<nav class="jump" aria-label="이 화면 설명"></nav>
+<div class="wrap">
+  <nav class="toc" id="toc" aria-label="목차"><h2>1. 시작하기</h2><ul><li><a href="start.html">기본 흐름과 용어</a></li></ul><h2>2. 고객등록</h2><ul><li><a href="auto.html">자동 고객등록 (유선)</a></li><li><a href="usim.html" class="cur" aria-current="page">자동 고객등록 (유심동판)</a><ul><li><a href="#parts">화면 구성</a></li><li><a href="#steps">사용 순서</a></li><li><a href="#option">KT 옵션 고르기</a></li><li><a href="#form">양식 작성</a></li><li><a href="#fields">칸 설명</a></li><li><a href="#check">등록 전 대조</a></li><li><a href="#result">등록 결과</a></li><li><a href="#trouble">이럴 땐</a></li></ul></li><li><a href="manual.html">고객등록 (수동)</a></li></ul><h2>3. 개인 고객관리</h2><ul><li><a href="list.html">고객 목록</a></li><li><a href="history.html">이력등록</a></li><li><a href="pay.html">입금요청</a></li></ul><h2>4. 조회 · 기타</h2><ul><li><a href="avail.html">인터넷 가용조회</a></li><li><a href="report.html">오류신고</a></li></ul><h2>부록</h2><ul><li><a href="forms.html">접수양식 모음</a></li><li><a href="carriers.html">통신사별 기준표</a></li><li><a href="messages.html">알림 문구별 해결법</a></li><li><a href="changes.html">변경 이력</a></li></ul></nav>
+  <main class="doc" id="top">
+<p class="where">2. 고객등록</p><h1>자동 고객등록 (유심동판)</h1><p class="lead">유선과 같은 화면에서 업체를 통신사 유심으로 바꿔 등록합니다. 유선 고객을 먼저 등록한 뒤 진행합니다.</p><dl class="meta"><dt>메뉴 위치</dt><dd>고객관리 › 개인 고객관리 › 오른쪽 위 <span class="btn">자동고객등록</span></dd><dt>준비물</dt><dd>등록을 마친 유선 고객, 통신사별 유심 접수양식 <span class="cp"><button class="copy" type="button">KT 유심 양식 복사</button><textarea hidden readonly aria-hidden="true">● [ KT 유심 MNP 접수양식 ]
+(기존통신사) - KT (★UIT) **유심 7700 후납 안내완
+
+◈고객명 : 
+◈유선동판 명의자 : 
+◈주민번호 : 
+◈연락처 : 
+◈자동이체 : 
+◈사은계좌 : 
+◈ 본인인증 : (신용카드 / PASS 인증서 / 범용공인인증서)
+
+◇ 요금제 : 
+◇ 선택약정(12개월/24개월) : 
+◇ 유심수령주소 :
+◇ 사은품 : 
+
+◈ 유선 서비스번호 : 
+◈ 결합 종류 :</textarea></span> <span class="cp"><button class="copy" type="button">SK 유심 양식 복사</button><textarea hidden readonly aria-hidden="true">● [ SK 유심 MNP 접수양식 ]
+(기존통신사)-SK *유심비 7700 후납 안내
+
+□고객명: 
+□유선동판 명의자: 
+□주민번호:
+□연락처:
+□자동이체:
+□사은계좌:
+
+■본인인증 : 카드(본인명의신용카드+유효기간) or PASS인증
+
+☆ 요금제 :
+☆ 선택약정(12개월/24개월) : 
+☆ 유심수령주소 : 
+☆ 사은품 : 
+
+♤ 유선 접수일자 : 
+★ 결합종류 : 요즘가족결합
+ㄴ 추가결합 구성원 :</textarea></span> <span class="cp"><button class="copy" type="button">LG 유심 양식 복사</button><textarea hidden readonly aria-hidden="true">● [ LG 유심 MNP 접수양식 ]
+■ 고객명 : 
+■ 유선동판 명의자 : 
+■ 주민번호 : 
+■ 연락처 : 
+■ 기존통신사 : 
+■ 자동이체 : 
+■ 사은계좌 : 
+
+■ 단말기(모델/일련) : 
+■ IMEI : 
+■ IMEI 2 : 
+■ EID : 
+
+■ 선택약정여부 (12/24개월) : 
+■ 요금제 : 
+■ 결합종류 : 
+■ 기존통신사 위약금 / 미청구금 확인 : Y
+■ 유심비(7700원) : 후납
+■ 인증방법 : PASS인증
+
+■ 사은품 : 
+■ 유심수령주소 : 
+■ 기타 :</textarea></span></dd></dl><section id="parts"><h2>화면 구성</h2>
+<p>유선과 다른 곳만 표시했습니다. 나머지는 <a href="auto.html#parts">자동 고객등록 (유선)</a>과 같습니다.</p>
+<div class="shot" style="max-width:1233px"><img src="../../assets/usim/usim-2-review-v2.png" width="1233" height="1042" alt="업체를 KT 유심으로 고른 자동 고객등록 화면. 상품 줄의 옵션, 약정, 할인탭이 빨간 칸으로 표시됨"><span class="pin no" data-n="1" style="left:4.5%;top:9.2%">1</span><span class="pin no" data-n="2" style="left:50.3%;top:59.8%">2</span><span class="pin no" data-n="3" style="left:93.3%;top:24.5%">3</span><span class="pin no" data-n="4" style="left:64.9%;top:35.4%">4</span><span class="pin no" data-n="5" style="left:56%;top:91.3%">5</span><button class="open" type="button" aria-label="그림 크게 보기"></button></div>
+<table class="parts"><thead><tr><th><span class="sr">번호</span></th><th>이름</th><th>하는 일</th></tr></thead><tbody>
+<tr data-n="1"><td><span class="no">1</span></td><th scope="row">업체</th><td>통신사 유심을 고릅니다. KT 유심, SKT 유심, SKB 유심, LG 유심</td></tr>
+<tr data-n="2"><td><span class="no">2</span></td><th scope="row">코드 · 지역</th><td>모바일, MNP, 단독이 자동으로 들어갑니다.</td></tr>
+<tr data-n="3"><td><span class="no">3</span></td><th scope="row">안내</th><td>아직 고르지 않은 칸을 알려줍니다.</td></tr>
+<tr data-n="4"><td><span class="no">4</span></td><th scope="row">유선동판명의자</th><td>양식에 적은 유선 고객명이 들어옵니다.</td></tr>
+<tr data-n="5"><td><span class="no">5</span></td><th scope="row">옵션 · 약정 · 할인탭</th><td>직접 고르는 칸입니다.</td></tr>
+</tbody></table>
+</section>
+<section id="steps"><h2>사용 순서</h2>
+<div class="stage"><h3><i>1</i>붙여넣기</h3><ol><li><b>업체</b>에서 통신사 유심을 고릅니다. SKT 유심과 SKB 유심은 같은 SK 유심 양식을 씁니다.</li><li><b>원문</b> 칸에 유심 접수양식을 붙여넣습니다.</li></ol></div>
+<div class="stage"><h3><i>2</i>빨간 칸 채우기</h3><ol><li><b>유선동판명의자</b>에 유선 고객명이 들어왔는지 확인합니다. 비어 있으면 똑같이 넣습니다.</li><li>상품 줄의 <b>옵션 · 약정 · 할인탭</b>을 고릅니다.</li><li>유치자지급이면 <b>지급처</b>를 눌러 바꿉니다.</li></ol></div>
+<div class="stage"><h3><i>3</i>등록</h3><ol><li>원문과 결과를 한 번 대조합니다. <a href="#check">대조할 것</a></li><li><span class="btn dark">선택한 N건 등록하기</span>를 누릅니다.</li><li><b>개인 고객관리</b>에 모바일 줄로 추가됐는지 확인합니다. 사은품 금액도 모바일 줄에 들어갑니다.</li></ol></div>
+<div class="note"><h3>주의</h3><ul>
+<li><b>여러 건은 같은 통신사끼리만</b> 한 번에 등록할 수 있습니다. 통신사가 다르면 업체를 바꿔 따로 등록합니다.</li>
+<li>유선동판명의자는 유선을 등록할 때 쓴 고객명과 <b>글자 하나까지 같아야</b> 합니다. 이 이름으로 유선 고객과 묶입니다.</li></ul></div>
+</section>
+<section id="option"><h2>KT 옵션 고르기</h2>
+<table class="two"><thead><tr><th>KT 유심</th><th>고를 옵션</th></tr></thead><tbody>
+<tr id="option-1"><th scope="row">유선 접수 없이 유심만 단독</th><td><b>단판</b></td></tr>
+<tr id="option-2"><th scope="row">유심1 (메인 유심)</th><td>유선상품에 맞는 <b>메인 동판</b><span class="sub">예: 동판-1G+TV(모든G↑)</span></td></tr>
+<tr id="option-3"><th scope="row">가족 유심 (메인 외)</th><td>개수에 따라 <b>가족동판1 · 가족동판2 · 가족동판3↑</b><span class="sub">메인을 뺀 3번째부터는 전부 가족동판3</span></td></tr>
+<tr id="option-4"><th scope="row">메인 유선이 TV 없이 인터넷만</th><td>가족 유심은 모두 <b>가족동판(UI)</b></td></tr>
+<tr id="option-5"><th scope="row">U결합 탭</th><td>사용하지 않습니다.</td></tr>
+</tbody></table>
+</section>
+<section id="form"><h2>양식 작성</h2>
+<table class="fields"><thead><tr><th>칸</th><th>구분</th><th>넣는 값</th></tr></thead><tbody>
+<tr id="form-1"><th scope="row">기존통신사</th><td><span class="tag b">입력</span></td><td>고객이 지금 쓰는 통신사. 인증통신사로 들어갑니다.<span class="sub">KT · SK 양식은 제목 아래 줄의 (기존통신사) 자리. 예: LG - KT</span><span class="sub">LG 양식은 ■ 기존통신사</span></td></tr>
+<tr id="form-2"><th scope="row">고객명 · 주민번호 · 연락처</th><td><span class="tag b">입력</span></td><td>주민번호는 13자리 전체</td></tr>
+<tr id="form-3"><th scope="row">유선동판 명의자</th><td><span class="tag b">입력</span></td><td>먼저 등록한 유선 고객의 고객명</td></tr>
+<tr id="form-4"><th scope="row">자동이체</th><td><span class="tag b">입력</span></td><td>은행, 계좌번호, 예금주. 등록할 때 예금주를 조회합니다.</td></tr>
+<tr id="form-5"><th scope="row">사은계좌</th><td><span class="tag b">입력</span></td><td>은행, 계좌번호, 예금주. 적은 그대로 저장됩니다.</td></tr>
+<tr id="form-6"><th scope="row">유심수령주소</th><td><span class="tag b">입력</span></td><td>검토 화면의 주소로 들어갑니다.</td></tr>
+<tr id="form-7"><th scope="row">사은품</th><td><span class="tag b">입력</span></td><td>검토 화면의 현금으로 들어갑니다. 예: 20만원</td></tr>
+<tr id="form-8"><th scope="row">요금제 · 선택약정 · 결합종류</th><td><span class="tag b">입력</span></td><td>자동으로 들어가지 않습니다. 약정 · 할인탭을 고를 때 보고 고릅니다.</td></tr>
+</tbody></table>
+</section>
+<section id="fields"><h2>칸 설명</h2>
+<table class="fields"><thead><tr><th>칸</th><th>구분</th><th>넣는 값</th></tr></thead><tbody>
+<tr id="fields-1"><th scope="row">유선동판명의자</th><td><span class="tag y">확인</span></td><td>유선 고객의 고객명</td></tr>
+<tr id="fields-2"><th scope="row">속성</th><td><span class="tag ">선택</span></td><td>필요할 때만. 동판, OSS, 도매, 소매 등</td></tr>
+<tr id="fields-3"><th scope="row">옵션</th><td><span class="tag r">필수</span></td><td>묶을 유선상품에 맞는 동판 또는 가족동판. <a href="#option">KT 옵션 고르기</a></td></tr>
+<tr id="fields-4"><th scope="row">약정 · 할인탭</th><td><span class="tag ">선택</span></td><td>통신사마다 목록이 다릅니다. 양식의 요금제, 선택약정, 결합종류에 맞춰 고릅니다.<span class="sub">할인탭 예: (통합)69↑, 61군, F_79(89)</span></td></tr>
+<tr id="fields-5"><th scope="row">지급처</th><td><span class="tag y">확인</span></td><td>웨이브넷지급이 기본으로 들어갑니다. 유치자지급이면 눌러서 바꿉니다.</td></tr>
+<tr id="fields-6"><th scope="row">본인인증</th><td><span class="tag ">자동</span></td><td>1.미인증</td></tr>
+</tbody></table>
+</section>
+<section id="check"><h2>등록 전 대조</h2>
+<ul class="chk">
+<li>유선을 먼저 등록했다</li>
+<li>유선동판명의자가 유선 고객명과 똑같다</li>
+<li>옵션, 약정, 할인탭이 양식과 맞다</li>
+<li>현금과 지급처가 맞다</li>
+<li>납부 방식과 사은계좌가 맞다</li>
+<li>주소가 유심수령주소와 같다</li>
+</ul></section>
+<section id="result"><h2>등록 결과</h2>
+<p>개인 고객관리 목록에 이렇게 들어갑니다.</p>
+<div class="shot" style="max-width:1420px"><img src="../../assets/usim/usim-3-list.png" width="1420" height="288" alt="개인 고객관리 목록. 정책지역 MNP, 통신사 모바일로 등록된 유심 고객들"><span class="pin no" data-n="1" style="left:29.6%;top:4.2%">1</span><span class="pin no" data-n="2" style="left:38%;top:4.2%">2</span><span class="pin no" data-n="3" style="left:81.8%;top:4.2%">3</span><button class="open" type="button" aria-label="그림 크게 보기"></button></div>
+<table class="parts"><thead><tr><th><span class="sr">번호</span></th><th>이름</th><th>하는 일</th></tr></thead><tbody>
+<tr data-n="1"><td><span class="no">1</span></td><th scope="row">정책지역 · 통신사 · 상품명</th><td>MNP, 모바일, 유심 통신사로 표시됩니다.</td></tr>
+<tr data-n="2"><td><span class="no">2</span></td><th scope="row">옵션</th><td>고른 동판 또는 가족동판</td></tr>
+<tr data-n="3"><td><span class="no">3</span></td><th scope="row">현금</th><td>사은품 금액</td></tr>
+</tbody></table>
+</section>
+<section id="trouble"><h2>이럴 땐</h2>
+<table class="trouble"><thead><tr><th>이럴 때</th><th>이유</th><th>할 일</th></tr></thead><tbody>
+<tr id="trouble-1"><th scope="row">채워야 등록됩니다 상품옵션</th><td data-l="이유">상품 줄의 옵션을 고르지 않았습니다.</td><td data-l="할 일">옵션을 고르고 약정 · 할인탭도 함께 고릅니다.</td></tr>
+<tr id="trouble-2"><th scope="row">이미 등록됨</th><td data-l="이유">먼저 등록한 유선 고객과 고객명이 같아서 뜹니다.</td><td data-l="할 일">정상입니다. 그대로 진행합니다.</td></tr>
+<tr id="trouble-3"><th scope="row">약정 · 할인탭이 비어 있음</th><td data-l="이유">통신사마다 고를 내용이 달라 자동으로 들어가지 않습니다.</td><td data-l="할 일">양식의 요금제, 선택약정, 결합종류를 보고 고릅니다.</td></tr>
+<tr id="trouble-4"><th scope="row">유선동판명의자가 노란 칸</th><td data-l="이유">양식에 유선 고객명을 적지 않았습니다.</td><td data-l="할 일">유선 고객명을 똑같이 넣습니다.</td></tr>
+<tr id="trouble-5"><th scope="row">유치자지급 건</th><td data-l="이유">유심 양식에는 지급처 항목이 없습니다.</td><td data-l="할 일">검토 화면의 지급처를 눌러 유치자지급으로 바꿉니다.</td></tr>
+<tr id="trouble-6"><th scope="row">예금주 조회 실패 팝업</th><td data-l="이유">자동이체 계좌가 예금주 조회를 통과하지 못했습니다.</td><td data-l="할 일">지로납부로 등록됐습니다. 팝업에 나온 고객의 계좌를 확인합니다.</td></tr>
+<tr id="trouble-7"><th scope="row">등록한 뒤 빠진 내용을 발견</th><td data-l="이유">다시 등록할 필요는 없습니다.</td><td data-l="할 일">모바일 줄의 고객명을 눌러 <a href="history.html">이력등록</a> 상부요청으로 알립니다.</td></tr>
+</tbody></table>
+</section>
+
+<nav class="pn" aria-label="이전 · 다음"><a href="auto.html"><small>이전</small>자동 고객등록 (유선)</a><a class="nx" href="manual.html"><small>다음</small>고객등록 (수동)</a></nav>
+    <p class="foot">2026년 12월 화면 기준</p>
+  </main>
+</div>
+<dialog id="zoom" aria-label="그림 크게 보기"><div class="bar"><span></span><button type="button">닫기</button></div></dialog>
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

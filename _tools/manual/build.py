@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""웹전산 사용설명서 만들기
+
+    python3 _tools/manual/build.py      # pages/ 원고 → preview/manual/*.html
+
+내용은 _tools/manual/pages/*.html 만 고친다. preview/manual 의 html은 결과물이다.
+(예외: preview/manual/demo.html, manual.css, manual.js 는 직접 고친다)
+
+원고 문법 (한 줄에 하나, 칸은 | 로 나눔)
+  [[shot 이미지경로 | 설명]]  … 번호 x% y% | 이름 | 하는 일 …  [[/shot]]   그림 + 번호 표
+  [[fields]]  # 묶음  /  칸 | 구분 | 넣는 값                  [[/fields]]
+  [[trouble]] 화면 표시 | 이유 | 할 일                         [[/trouble]]  → 부록 '알림 문구별 해결법'에도 모임
+  [[two 머리1 | 머리2]] 왼쪽 | 오른쪽                          [[/two]]
+  [[stage 이름]] 한 줄 = 한 단계                               [[/stage]]
+  [[form 파일 | 제목]] 양식 보기+복사   [[copy 파일 | 버튼 이름]] 복사 버튼만
+"""
+import html, json, os, re, struct
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+OUT = os.path.join(ROOT, 'preview', 'manual')
+A = '../../assets/'
+
+TOC = [
+    ('1. 시작하기', ['start']),
+    ('2. 고객등록', ['auto', 'usim', 'manual']),
+    ('3. 개인 고객관리', ['list', 'history', 'pay']),
+    ('4. 조회 · 기타', ['avail', 'report']),
+    ('부록', ['forms', 'carriers', 'messages', 'changes']),
+]
+ORDER = [p for _, ps in TOC for p in ps]
+TAG = {'필수': 'r', '확인': 'y', '입력': 'b', '비움': 'g'}
+
+
+def read(*p):
+    with open(os.path.join(HERE, *p), encoding='utf8') as f:
+        return f.read()
+
+
+def plain(t):
+    t = re.sub(r'<(button|textarea)[^>]*>.*?</\1>', ' ', t, flags=re.S)
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t))).strip()
+
+
+def rows(body):
+    return [l.strip() for l in body.strip().split('\n') if l.strip()]
+
+
+def cells(line, n):
+    c = [x.strip() for x in line.split('|')]
+    assert len(c) == n, '칸 수가 %d개가 아님: %s' % (n, line)
+    return c
+
+
+class Page:
+    def __init__(self, key):
+        raw = read('pages', key + '.html')
+        self.key, self.n, self.index, self.rows_t = key, 0, [], []
+        head, body = raw.split('\n---\n', 1)
+        self.meta = {k: v.strip() for k, _, v in (l.partition(':') for l in head.strip().split('\n'))}
+        self.title = self.meta['title']
+        self.body = re.sub(r'<section id="(\w+)">(.*?)</section>', self.section, body, flags=re.S)
+
+    def rid(self):
+        self.n += 1
+        return '%s-%d' % (self.sec, self.n)
+
+    def hit(self, rid, title, text):
+        self.index.append([self.key + '.html#' + rid, plain(title), self.title, plain(text)])
+
+    def section(self, m):
+        self.sec, self.n, inner = m[1], 0, m[2]
+        h2 = plain(re.search(r'<h2>(.*?)</h2>', inner, re.S)[1])
+        for name in ('shot', 'fields', 'trouble', 'two', 'stage'):
+            inner = re.sub(r'\[\[%s ?([^\]]*)\]\](.*?)\[\[/%s\]\]' % (name, name),
+                           lambda k, f=getattr(self, name): f(k[1], k[2]), inner, flags=re.S)
+        inner = re.sub(r'\[\[form ([\w-]+) \| ([^\]]+)\]\]', self.form, inner)
+        inner = re.sub(r'\[\[copy ([\w-]+) \| ([^\]]+)\]\]', lambda k: self.copy(k[1], k[2]), inner)
+        assert '[[' not in inner, inner[inner.index('[['):][:80]
+        rest = re.sub(r'<table.*?</table>', ' ', inner, flags=re.S)
+        self.index.append([self.key + '.html#' + self.sec, h2, self.title, plain(rest)])
+        return '<section id="%s">%s</section>' % (self.sec, inner)
+
+    def shot(self, arg, body):
+        src, alt = cells(arg, 2)
+        with open(os.path.join(ROOT, 'assets', src), 'rb') as f:
+            w, h = struct.unpack('>II', f.read(24)[16:])
+        pins, trs = '', ''
+        for l in rows(body):
+            pos, name, text = cells(l, 3)
+            n, x, y = pos.split()
+            pins += '<span class="pin no" data-n="%s" style="left:%s%%;top:%s%%">%s</span>' % (n, x, y, n)
+            trs += '<tr data-n="%s"><td><span class="no">%s</span></td><th scope="row">%s</th><td>%s</td></tr>\n' % (n, n, name, text)
+            self.hit(self.sec, name, text)
+        return ('<div class="shot" style="max-width:%dpx"><img src="%s%s" width="%d" height="%d" alt="%s">%s'
+                '<button class="open" type="button" aria-label="그림 크게 보기"></button></div>\n'
+                '<table class="parts"><thead><tr><th><span class="sr">번호</span></th><th>이름</th><th>하는 일</th></tr></thead><tbody>\n%s</tbody></table>'
+                % (w, A, src, w, h, html.escape(alt), pins, trs))
+
+    def fields(self, _, body):
+        out = ''
+        for l in rows(body):
+            if l[0] == '#':
+                out += '<tr class="grp"><th colspan="3">%s</th></tr>\n' % l[1:].strip()
+                continue
+            name, tag, text = cells(l, 3)
+            i = self.rid()
+            self.hit(i, name, text)
+            out += '<tr id="%s"><th scope="row">%s</th><td><span class="tag %s">%s</span></td><td>%s</td></tr>\n' % (i, name, TAG.get(tag, ''), tag, text)
+        return '<table class="fields"><thead><tr><th>칸</th><th>구분</th><th>넣는 값</th></tr></thead><tbody>\n%s</tbody></table>' % out
+
+    def trouble_row(self, i, c, extra=''):
+        return ('<tr%s><th scope="row">%s%s</th><td data-l="이유">%s</td><td data-l="할 일">%s</td></tr>\n'
+                % (' id="%s"' % i if i else '', c[0], extra, c[1], c[2]))
+
+    def trouble(self, _, body):
+        out = ''
+        for l in rows(body):
+            c, i = cells(l, 3), self.rid()
+            self.hit(i, c[0], c[1] + ' ' + c[2])
+            self.rows_t.append((i, c))
+            out += self.trouble_row(i, c)
+        return TROUBLE % out
+
+    def two(self, arg, body):
+        a, b = cells(arg, 2)
+        out = ''
+        for l in rows(body):
+            c, i = cells(l, 2), self.rid()
+            self.hit(i, c[0], c[1])
+            out += '<tr id="%s"><th scope="row">%s</th><td>%s</td></tr>\n' % (i, c[0], c[1])
+        return '<table class="two"><thead><tr><th>%s</th><th>%s</th></tr></thead><tbody>\n%s</tbody></table>' % (a, b, out)
+
+    def stage(self, arg, body):
+        self.st = getattr(self, 'st', 0) + 1
+        return '<div class="stage"><h3><i>%d</i>%s</h3><ol>%s</ol></div>' % (
+            self.st, arg, ''.join('<li>%s</li>' % l for l in rows(body)))
+
+    def copy(self, f, label):
+        return '<span class="cp"><button class="copy" type="button">%s</button><textarea hidden readonly aria-hidden="true">%s</textarea></span>' % (
+            label, html.escape(read('forms', f + '.txt').rstrip('\n')))
+
+    def form(self, m):
+        text = read('forms', m[1] + '.txt').rstrip('\n')
+        self.hit('form-' + m[1], m[2] + ' 양식', text)
+        return '<div class="form" id="form-%s"><div class="fh"><h3>%s</h3>%s</div><pre tabindex="0" aria-label="%s 양식">%s</pre></div>' % (
+            m[1], m[2], self.copy(m[1], '양식 복사'), html.escape(m[2]), html.escape(text))
+
+
+TROUBLE = '<table class="trouble"><thead><tr><th>이럴 때</th><th>이유</th><th>할 일</th></tr></thead><tbody>\n%s</tbody></table>'
+
+
+def toc(pages, cur):
+    out = ''
+    for name, keys in TOC:
+        out += '<h2>%s</h2><ul>' % name
+        for k in keys:
+            p = pages[k]
+            out += '<li><a href="%s.html"%s>%s</a>' % (k, ' class="cur" aria-current="page"' if k == cur else '', p.title)
+            if k == cur:
+                secs = re.findall(r'<section id="(\w+)">.*?<h2>(.*?)</h2>', p.body, re.S)
+                if len(secs) > 1:
+                    out += '<ul>%s</ul>' % ''.join('<li><a href="#%s">%s</a></li>' % (i, plain(t)) for i, t in secs)
+            out += '</li>'
+        out += '</ul>'
+    return out
+
+
+def main():
+    pages = {k: Page(k) for k in ORDER + ['index']}
+
+    msgs = ''
+    for k in ORDER:
+        p = pages[k]
+        if p.rows_t:
+            msgs += '<section id="m_%s"><h2>%s</h2>%s</section>\n' % (k, p.title, TROUBLE % ''.join(
+                p.trouble_row('', [re.sub(r'<img[^>]*>', '', x) for x in c]) for i, c in p.rows_t))
+    pages['messages'].body = pages['messages'].body.replace('{{messages}}', msgs)
+
+    shell, chapter = read('shell.html'), {k: n for n, ks in TOC for k in ks}
+    for k, p in pages.items():
+        i = ORDER.index(k) if k in ORDER else None
+        nav = ''
+        if i is not None:
+            if i > 0:
+                nav += '<a href="%s.html"><small>이전</small>%s</a>' % (ORDER[i - 1], pages[ORDER[i - 1]].title)
+            if i + 1 < len(ORDER):
+                nav += '<a class="nx" href="%s.html"><small>다음</small>%s</a>' % (ORDER[i + 1], pages[ORDER[i + 1]].title)
+        head = '' if k == 'index' else '<p class="where">%s</p><h1>%s</h1><p class="lead">%s</p>%s' % (
+            chapter[k], p.title, p.meta['lead'],
+            '<dl class="meta">%s</dl>' % ''.join('<dt>%s</dt><dd>%s</dd>' % (n, p.meta[m]) for n, m in
+                                                (('메뉴 위치', 'menu'), ('준비물', 'need')) if m in p.meta)
+            if 'menu' in p.meta or 'need' in p.meta else '')
+        head = re.sub(r'\[\[copy ([\w-]+) \| ([^\]]+)\]\]', lambda m: p.copy(m[1], m[2]), head)
+        page = (shell.replace('{{title}}', p.title + ' · 웹전산 사용설명서' if k != 'index' else '웹전산 사용설명서')
+                .replace('{{toc}}', toc(pages, k)).replace('{{body}}', head + p.body)
+                .replace('{{nav}}', '<nav class="pn" aria-label="이전 · 다음">%s</nav>' % nav if nav else '')
+                .replace('{{assets}}', A).replace('{{key}}', k))
+        page = page.replace('{A}', A)
+        assert '{{' not in page, k
+        with open(os.path.join(OUT, k + '.html'), 'w', encoding='utf8') as f:
+            f.write(page)
+
+    index = [x for k in ORDER for x in pages[k].index if k != 'messages']
+    with open(os.path.join(OUT, 'search.js'), 'w', encoding='utf8') as f:
+        f.write('window.WG_INDEX=' + json.dumps(index, ensure_ascii=False, separators=(',', ':')) + ';\n')
+
+    # 끊어진 링크 검사
+    ids = {k: set(re.findall(r'id="([\w-]+)"', open(os.path.join(OUT, k + '.html'), encoding='utf8').read())) for k in pages}
+    for k in pages:
+        for t, h in re.findall(r'href="(?:(\w+)\.html)?(?:#([\w-]+))?"', open(os.path.join(OUT, k + '.html'), encoding='utf8').read()):
+            t = t or k
+            if t == 'demo':
+                continue
+            assert t in ids and (not h or h in ids[t]), '%s: 없는 곳으로 가는 링크 %s#%s' % (k, t, h)
+    print('페이지 %d장, 검색 항목 %d개' % (len(pages), len(index)))
+
+
+if __name__ == '__main__':
+    main()

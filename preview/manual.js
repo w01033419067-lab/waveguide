@@ -27,6 +27,11 @@
     if(location.hash){ var t = document.getElementById(location.hash.slice(1)); if(t) t.scrollIntoView(); }
   }
 
+  /* 예전 가이드의 주소(#/i2 등)로 들어오면 같은 내용의 장으로 보낸다 */
+  var old = { a1:'auto#form', a2:'auto#steps', a3:'auto#check', u1:'usim#form', u2:'usim#steps', u3:'usim#check', s0:'manual#map', s1:'manual#customer', s2:'manual#delivery', s3:'manual#payment',
+    s4:'manual#gift', s5:'manual#product', s6:'manual#mnp', s7:'manual#steps', s8:'manual#attach', i1:'history#steps', i2:'history#which', i3:'history#voc', i4:'pay', fq:'messages' }[location.hash.replace(/^#\/?/, '')];
+  if(old && document.body.dataset.page === 'index'){ old = old.split('#'); location.replace(old[0] + '.html' + (old[1] ? '#' + old[1] : '')); }
+
   /* 그림 크게 보기 + 표에 올리면 같은 번호가 커짐 */
   var dlg = $('#zoom');
   $$('.shot').forEach(function(shot){

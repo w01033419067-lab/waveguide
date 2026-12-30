@@ -1,84 +1,78 @@
 #!/usr/bin/env python3
-"""미리보기(preview/index.html)를 본페이지(index.html)로 배포한다.
+"""미리보기(preview/)를 운영 페이지(저장소 맨 위 폴더)로 배포한다.
 
-    python3 _tools/deploy.py          # 배포
-    python3 _tools/deploy.py --check  # 쓰지 않고 결과만 확인
+    python3 _tools/deploy.py                # 배포
+    python3 _tools/deploy.py --check        # 쓰지 않고 결과만 확인
+    python3 _tools/deploy.py --out 폴더     # 다른 폴더에 만들어 보기 (assets 는 따로 복사)
 
 하는 일
-  1. <!-- PREVIEW-ONLY:START --> ~ <!-- PREVIEW-ONLY:END --> 구간 삭제
-     (검토용 배지, noindex, 제목 접두어 등)
-  2. preview/ 기준 상대경로 ../assets/ → assets/ 로 변환 (이미지 등)
-  3. 남은 흔적이 없는지 검사한 뒤 index.html에 기록
-     — data-todo="..." (작성 예정 자리)가 하나라도 있으면 배포하지 않는다
+  1. preview/ 의 html, css, js 를 모두 가져온다 (demo.html 과 preview/manual/ 은 제외)
+  2. <!-- PREVIEW-ONLY:START --> ~ <!-- PREVIEW-ONLY:END --> 구간과 제목의 [미리보기] 를 지운다
+  3. ../assets/ → assets/ 로 바꾼다
+  4. 남은 흔적, 없는 파일, 끊어진 링크가 있으면 아무것도 쓰지 않고 멈춘다
 
-미리보기에 미완성 내용이 있는 동안 본페이지만 고쳐야 할 때(단순 수정)는
-이 스크립트를 쓰지 말고 preview/index.html과 index.html에 같은 수정을 각각 한다.
+2026년 12월까지 쓰던 예전 가이드로 되돌리려면 git 기록에서 index.html 을 꺼내면 된다.
 """
-import io
 import os
 import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, 'preview', 'index.html')
-DST = os.path.join(ROOT, 'index.html')
-
-START = '<!-- PREVIEW-ONLY:START'
-END = '<!-- PREVIEW-ONLY:END -->'
-# 구간 안에 또 다른 START가 끼면 매칭하지 않음 — END 하나가 빠졌을 때
-# 다음 구간의 END까지 본문을 통째로 지워버리는 사고를 막는다.
-BLOCK = re.compile(r'[ \t]*<!-- PREVIEW-ONLY:START(?:(?!<!-- PREVIEW-ONLY:START).)*?<!-- PREVIEW-ONLY:END -->[ \t]*\n?', re.S)
+SRC = os.path.join(ROOT, 'preview')
+SKIP = {'demo.html'}
+# 구간 안에 또 다른 START가 끼면 매칭하지 않음. END 하나가 빠졌을 때 본문까지 지우는 사고를 막는다.
+BLOCK = re.compile(r'<!-- PREVIEW-ONLY:START(?:(?!<!-- PREVIEW-ONLY:START).)*?<!-- PREVIEW-ONLY:END -->[ \t]*\n?', re.S)
 
 
-def build(src_text):
-    problems = []
-    n_start, n_end = src_text.count(START), src_text.count(END)
-    if n_start != n_end:
-        problems.append('PREVIEW-ONLY 표식 짝이 안 맞음 (START %d개 / END %d개)' % (n_start, n_end))
-
-    out, n_blocks = BLOCK.subn('', src_text)
-    out, n_assets = re.subn(r'(["\'(])\.\./assets/', r'\1assets/', out)
-
-    if 'PREVIEW-ONLY' in out:
-        problems.append('PREVIEW-ONLY 표식이 남아 있음 (START/END 짝이 안 맞을 수 있음)')
-    if re.search(r'(["\'(])\.\./', out):
-        problems.append('preview 밖을 가리키는 ../ 경로가 남아 있음')
-    if '</html>' not in out:
-        problems.append('</html> 이 없음 — 파일이 잘렸을 수 있음')
-    missing = sorted({a for a in re.findall(r'["\'(](assets/[^"\')\s]+)', out)
-                      if not os.path.exists(os.path.join(ROOT, a))})
-    if missing:
-        problems.append('본페이지 기준으로 없는 이미지·파일: ' + ', '.join(missing))
-    todos = re.findall(r'data-todo="([^"]*)"', out)
-    if todos:
-        problems.append('작성 예정 자리 %d곳이 남아 있음 — 미완성 내용은 배포하지 않습니다: %s'
-                        % (len(todos), ', '.join(todos)))
-    return out, n_blocks, n_assets, problems
+def build():
+    out, bad = {}, []
+    for name in sorted(os.listdir(SRC)):
+        if name in SKIP or not name.endswith(('.html', '.css', '.js')):
+            continue
+        with open(os.path.join(SRC, name), encoding='utf-8') as f:
+            t = f.read()
+        t = BLOCK.sub('', t).replace('<title>[미리보기] ', '<title>')
+        t = re.sub(r'(["\'(])\.\./assets/', r'\1assets/', t)
+        for mark in ('PREVIEW-ONLY', '[미리보기]', 'noindex', 'data-todo='):
+            if mark in t:
+                bad.append('%s: %s 이(가) 남아 있음' % (name, mark))
+        if name != 'search.js' and re.search(r'["\'(]\.\./', t):
+            bad.append('%s: preview 밖을 가리키는 ../ 경로가 남아 있음' % name)
+        if name.endswith('.html') and '</html>' not in t:
+            bad.append('%s: 파일이 잘렸을 수 있음' % name)
+        for a in set(re.findall(r'["\'(](assets/[^"\')\s]+)', t)):
+            if not os.path.exists(os.path.join(ROOT, a)):
+                bad.append('%s: 없는 파일 %s' % (name, a))
+        out[name] = t
+    for name, t in out.items():
+        for h in set(re.findall(r'(?:href|src)="([\w-]+\.(?:html|css|js))', t)):
+            if h not in out:
+                bad.append('%s: 배포되지 않는 파일로 가는 링크 %s' % (name, h))
+    if 'index.html' not in out:
+        bad.append('preview/index.html 이 없음')
+    return out, bad
 
 
 def main():
-    check_only = '--check' in sys.argv
-    src = io.open(SRC, encoding='utf-8').read()
-    out, n_blocks, n_assets, problems = build(src)
-
-    print('미리보기 → 본페이지')
-    print('  검토용 구간 삭제 : %d곳' % n_blocks)
-    print('  assets 경로 변환 : %d곳' % n_assets)
-    if problems:
-        print('\n중단 — 확인 필요:')
-        for p in problems:
-            print('  ✗ ' + p)
-        sys.exit(1)
-
-    old = io.open(DST, encoding='utf-8').read() if os.path.exists(DST) else ''
-    if old == out:
-        print('\n본페이지와 내용이 같습니다. 바꿀 것이 없습니다.')
-        return
-    if check_only:
-        print('\n(--check) 문제 없음. 실제로 쓰지는 않았습니다.')
-        return
-    io.open(DST, 'w', encoding='utf-8').write(out)
-    print('\n✓ index.html 갱신 (%d → %d 줄)' % (old.count('\n'), out.count('\n')))
+    dst = os.path.abspath(sys.argv[sys.argv.index('--out') + 1]) if '--out' in sys.argv else ROOT
+    out, bad = build()
+    if bad:
+        sys.exit('중단. 확인 필요:\n  ' + '\n  '.join(bad))
+    changed = []
+    for name, t in out.items():
+        p = os.path.join(dst, name)
+        old = open(p, encoding='utf-8').read() if os.path.exists(p) else None
+        if old != t:
+            changed.append(name)
+            if '--check' not in sys.argv:
+                with open(p, 'w', encoding='utf-8') as f:
+                    f.write(t)
+    print('미리보기 → 운영: 파일 %d개 중 %d개 %s' % (len(out), len(changed), '바뀔 예정 (--check, 쓰지 않음)' if '--check' in sys.argv else '바꿈'))
+    for n in changed:
+        print('  ' + n)
+    extra = sorted(f for f in os.listdir(dst) if f.endswith('.html') and f not in out)
+    if extra:
+        print('미리보기에 없는 운영 파일 (필요 없으면 직접 삭제): ' + ', '.join(extra))
 
 
 if __name__ == '__main__':

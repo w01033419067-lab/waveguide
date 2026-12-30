@@ -1,5 +1,5 @@
 /* 웹전산 사용설명서. 색은 웨이브넷 로고의 남색·하늘색, 노랑은 '봐 주세요' 표시에만 쓴다. */
-@font-face{font-family:'NanumSquareRound'; src:url('../../assets/manual/fonts/NanumSquareRoundEB.woff2') format('woff2'); font-weight:800; font-display:swap;}
+@font-face{font-family:'NanumSquareRound'; src:url('../assets/manual/fonts/NanumSquareRoundEB.woff2') format('woff2'); font-weight:800; font-display:swap;}
 :root{
   --navy:#003a6a; --sky:#2fa8e1; --sky-100:#d9eef9; --sky-50:#edf6fb; --bg:#f3f8fb; --surface:#fff;
   --ink:#1b2b3a; --ink-2:#46586a; --ink-3:#607284; --line:#dbe6ee; --line-2:#e9f0f5;

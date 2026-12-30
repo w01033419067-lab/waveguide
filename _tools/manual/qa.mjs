@@ -1,8 +1,8 @@
-// 사용설명서 점검: node _tools/manual/qa.mjs [스크린샷 폴더]
+// 사용설명서 점검: node _tools/manual/qa.mjs [스크린샷 폴더] [검사할 폴더, 기본 preview]
 // 모든 페이지를 여러 폭과 좁은 창으로 열어 가로 넘침·깨진 그림·스크립트 오류를 찾고, 검색·복사를 시험한다.
 import fs from 'fs'; import path from 'path';
 let chromium; try { ({ chromium } = await import('playwright')); } catch { ({ chromium } = await import('/opt/node22/lib/node_modules/playwright/index.mjs')); }
-const dir = path.resolve('preview/manual'), shots = process.argv[2], bad = [];
+const dir = path.resolve(process.argv[3] || 'preview'), shots = process.argv[2], bad = [];
 const files = fs.readdirSync(dir).filter(f => f.endsWith('.html') && f !== 'demo.html');
 const b = await chromium.launch();
 await Promise.all([[1366, ''], [800, ''], [390, ''], [420, '?view=panel']].map(async ([w, qs]) => {
@@ -17,6 +17,10 @@ await Promise.all([[1366, ''], [800, ''], [390, ''], [420, '?view=panel']].map(a
     if (shots) await p.screenshot({ path: `${shots}/${f.replace('.html', '')}-${qs ? 'panel' : w}.png`, fullPage: true });
   }
   if (w === 1366) {
+    for (const [h, u] of [['#/i2', 'history.html#which'], ['#s0', 'manual.html#map'], ['#/fq', 'messages.html']]) {
+      await p.goto('about:blank'); await p.goto('file://' + dir + '/index.html' + h); await p.waitForTimeout(250);
+      if (!p.url().endsWith(u)) bad.push('예전 주소 연결 실패: ' + h);
+    }
     await p.goto('file://' + dir + '/forms.html');
     for (const el of await p.$$('.copy')) {
       await el.click(); const got = await p.evaluate(() => navigator.clipboard.readText()), want = await el.evaluate(e => e.nextElementSibling.value);

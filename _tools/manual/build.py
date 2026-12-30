@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """웹전산 사용설명서 만들기
 
-    python3 _tools/manual/build.py      # pages/ 원고 → preview/manual/*.html
+    python3 _tools/manual/build.py      # pages/ 원고 → preview/*.html
 
-내용은 _tools/manual/pages/*.html 만 고친다. preview/manual 의 html은 결과물이다.
-(예외: preview/manual/demo.html, manual.css, manual.js 는 직접 고친다)
+내용은 _tools/manual/pages/*.html 만 고친다. preview 의 html은 결과물이다.
+(예외: preview/demo.html, manual.css, manual.js 는 직접 고친다)
+운영에 넘길 때: python3 _tools/deploy.py
 
 원고 문법 (한 줄에 하나, 칸은 | 로 나눔)
   [[shot 이미지경로 | 설명]]  … 번호 x% y% | 이름 | 하는 일 …  [[/shot]]   그림 + 번호 표
@@ -19,8 +20,8 @@ import html, json, os, re, struct
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-OUT = os.path.join(ROOT, 'preview', 'manual')
-A = '../../assets/'
+OUT = os.path.join(ROOT, 'preview')
+A = '../assets/'
 
 TOC = [
     ('1. 시작하기', ['start', 'menu']),

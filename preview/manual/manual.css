@@ -180,3 +180,4 @@ h1.big{font-size:32px;}
 @media (max-width:640px){ .pic{overflow-x:auto; margin:0 -16px; padding:6px 16px;} .pic .shot:has(.pin){width:760px;} }
 .cap{margin:6px 0 14px; color:var(--ink-3); font-size:13.5px;}
 .sw{display:inline-block; width:14px; height:14px; margin-right:8px; border:1px solid rgba(0,0,0,.18); border-radius:3px; vertical-align:-2px;}
+.two + .pic{margin-top:14px;}

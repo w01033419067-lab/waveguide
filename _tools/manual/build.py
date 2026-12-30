@@ -25,7 +25,7 @@ A = '../../assets/'
 TOC = [
     ('1. 시작하기', ['start', 'menu']),
     ('2. 고객등록', ['auto', 'usim', 'manual']),
-    ('3. 개인 고객관리', ['list', 'history', 'pay']),
+    ('3. 개인 고객관리', ['list', 'detail', 'history', 'pay']),
     ('4. 조회 · 기타', ['avail', 'report']),
     ('부록', ['forms', 'carriers', 'messages', 'changes']),
 ]

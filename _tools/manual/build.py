@@ -8,7 +8,8 @@
 
 원고 문법 (한 줄에 하나, 칸은 | 로 나눔)
   [[shot 이미지경로 | 설명]]  … 번호 x% y% | 이름 | 하는 일 …  [[/shot]]   그림 + 번호 표
-  [[fields]]  # 묶음  /  칸 | 구분 | 넣는 값                  [[/fields]]
+  [[pic 이미지경로 | 설명]]  번호 x% y%  [[/pic]]               그림에 번호만
+  [[fields]]  # 묶음  /  칸 | 구분 | 넣는 값                  [[/fields]]  칸 앞에 '3) '을 쓰면 그림 번호
   [[trouble]] 화면 표시 | 이유 | 할 일                         [[/trouble]]  → 부록 '알림 문구별 해결법'에도 모임
   [[two 머리1 | 머리2]] 왼쪽 | 오른쪽                          [[/two]]
   [[stage 이름]] 한 줄 = 한 단계                               [[/stage]]
@@ -71,7 +72,7 @@ class Page:
     def section(self, m):
         self.sec, self.n, inner = m[1], 0, m[2]
         h2 = plain(re.search(r'<h2>(.*?)</h2>', inner, re.S)[1])
-        for name in ('shot', 'fields', 'trouble', 'two', 'stage'):
+        for name in ('shot', 'pic', 'fields', 'trouble', 'two', 'stage'):
             inner = re.sub(r'\[\[%s ?([^\]]*)\]\](.*?)\[\[/%s\]\]' % (name, name),
                            lambda k, f=getattr(self, name): f(k[1], k[2]), inner, flags=re.S)
         inner = re.sub(r'\[\[form ([\w-]+) \| ([^\]]+)\]\]', self.form, inner)
@@ -81,10 +82,19 @@ class Page:
         self.index.append([self.key + '.html#' + self.sec, h2, self.title, plain(rest)])
         return '<section id="%s">%s</section>' % (self.sec, inner)
 
-    def shot(self, arg, body):
+    def pic(self, arg, body):
+        return '<div class="pic">%s</div>' % self.figure(arg, ''.join('<span class="pin no" data-n="%s" style="left:%s%%;top:%s%%">%s</span>' % (n, x, y, n)
+                                        for n, x, y in (l.split() for l in rows(body))))
+
+    def figure(self, arg, pins):
         src, alt = cells(arg, 2)
         with open(os.path.join(ROOT, 'assets', src), 'rb') as f:
             w, h = struct.unpack('>II', f.read(24)[16:])
+        return ('<div class="shot" style="max-width:%dpx"><img src="%s%s" width="%d" height="%d" alt="%s">%s'
+                '<button class="open" type="button" aria-label="그림 크게 보기"></button></div>\n'
+                % (w, A, src, w, h, html.escape(alt), pins))
+
+    def shot(self, arg, body):
         pins, trs = '', ''
         for l in rows(body):
             pos, name, text = cells(l, 3)
@@ -92,10 +102,9 @@ class Page:
             pins += '<span class="pin no" data-n="%s" style="left:%s%%;top:%s%%">%s</span>' % (n, x, y, n)
             trs += '<tr data-n="%s"><td><span class="no">%s</span></td><th scope="row">%s</th><td>%s</td></tr>\n' % (n, n, name, text)
             self.hit(self.sec, name, text)
-        return ('<div class="shot" style="max-width:%dpx"><img src="%s%s" width="%d" height="%d" alt="%s">%s'
-                '<button class="open" type="button" aria-label="그림 크게 보기"></button></div>\n'
+        return (self.figure(arg, pins) +
                 '<table class="parts"><thead><tr><th><span class="sr">번호</span></th><th>이름</th><th>하는 일</th></tr></thead><tbody>\n%s</tbody></table>'
-                % (w, A, src, w, h, html.escape(alt), pins, trs))
+                % trs)
 
     def fields(self, _, body):
         out = ''
@@ -104,9 +113,11 @@ class Page:
                 out += '<tr class="grp"><th colspan="3">%s</th></tr>\n' % l[1:].strip()
                 continue
             name, tag, text = cells(l, 3)
-            i = self.rid()
-            self.hit(i, name, text)
-            out += '<tr id="%s"><th scope="row">%s</th><td><span class="tag %s">%s</span></td><td>%s</td></tr>\n' % (i, name, TAG.get(tag, ''), tag, text)
+            i, num, m = self.rid(), '', re.match(r'(\d+)\) (.*)', name)
+            if m:
+                num, name = ' data-n="%s"' % m[1], '<span class="no">%s</span>%s' % (m[1], m[2])
+            self.hit(i, m[2] if m else name, text)
+            out += '<tr id="%s"%s><th scope="row">%s</th><td><span class="tag %s">%s</span></td><td>%s</td></tr>\n' % (i, num, name, TAG.get(tag, ''), tag, text)
         return '<table class="fields"><thead><tr><th>칸</th><th>구분</th><th>넣는 값</th></tr></thead><tbody>\n%s</tbody></table>' % out
 
     def trouble_row(self, i, c, extra=''):

@@ -35,8 +35,8 @@
       var old = $('.shot', dlg); if(old) old.remove();
       dlg.appendChild(c); $('span', dlg).textContent = $('h1').textContent; dlg.showModal();
     });
-    $$('tr[data-n]', shot.nextElementSibling).forEach(function(tr){
-      var pin = $('.pin[data-n="' + tr.dataset.n + '"]', shot);
+    $$('tr[data-n]', shot.closest('section')).forEach(function(tr){
+      var pin = $('.pin[data-n="' + tr.dataset.n + '"]', shot); if(!pin) return;
       tr.addEventListener('mouseenter', function(){ pin.classList.add('on'); });
       tr.addEventListener('mouseleave', function(){ pin.classList.remove('on'); });
     });

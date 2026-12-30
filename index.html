@@ -1661,6 +1661,7 @@ details.qa .a .where:hover{background:var(--brand-50); color:var(--brand-600);}
           <div class="fields">
             <div class="f"><div class="f-n">고객명<i class="req"></i></div><div class="f-t"><span class="t t-in">입력</span></div><div class="f-v">고객 성명
               <span class="hint">속성 칸 — 유심동판 <span class="v">동판</span> · OSS <span class="v">OSS</span> · 둘 다 <span class="v">동판/OSS</span> · 그 밖에 도매 · 소매 등</span></div></div>
+            <div class="f"><div class="f-n">종류</div><div class="f-t"><span class="t t-pick">선택</span></div><div class="f-v">보통 <span class="v">개인</span> · 개인사업자 / 법인사업자 / 외국인이면 해당 항목</div></div>
             <div class="f"><div class="f-n">유선동판 명의자</div><div class="f-t"><span class="t t-pick">선택</span></div><div class="f-v">유심동판 고객이면 <b>유선 명의자 고객명</b> · 유선만 접수면 비워둠</div></div>
             <div class="f"><div class="f-n">주민번호<i class="req"></i></div><div class="f-t"><span class="t t-in">입력</span></div><div class="f-v"><b>13자리 전체</b> 입력 → <span class="ui">불량고객 체크</span>
               <span class="hint">팝업에서 청약접수 가능 여부를 꼭 확인</span></div></div>
@@ -1807,6 +1808,7 @@ details.qa .a .where:hover{background:var(--brand-50); color:var(--brand-600);}
             <div class="f"><div class="f-n">사은품 지급처<i class="req"></i></div><div class="f-t"><span class="t t-pick">선택</span></div><div class="f-v">웨이브넷지급 / 유치자지급 <span class="muted">· 위 설명 참고</span></div></div>
             <div class="f"><div class="f-n">사은품계좌</div><div class="f-t"><span class="t t-in">입력</span></div><div class="f-v">지급은행 + 계좌번호 <span class="muted">· 양식의 ■사은계좌</span></div></div>
             <div class="f"><div class="f-n">예금주</div><div class="f-t"><span class="t t-pick">선택</span></div><div class="f-v">납부정보와 <b>다른 계좌</b>로 받을 때만 <span class="ui">예금주 조회</span></div></div>
+            <div class="f dim"><div class="f-n">수납 · 선납</div><div class="f-t"><span class="t t-skip">비움</span></div><div class="f-v">비워둠</div></div>
             <div class="f dim"><div class="f-n">물류 · 쿠폰</div><div class="f-t"><span class="t t-skip">비움</span></div><div class="f-v">물류사은품(가전) 진행 시에만 가격 <span class="muted">(예: 550,000)</span>
               <span class="hint">가전 발주는 <a href="#" data-open="forms">양식 ▸ 삼성물류 발주요청</a>으로</span></div></div>
           </div>
@@ -1833,13 +1835,13 @@ details.qa .a .where:hover{background:var(--brand-50); color:var(--brand-600);}
       <div class="page">
         <div class="eyebrow">고객등록(수동) <span class="dot"></span><span class="of">5 / 8</span></div>
         <h1 class="title">상품 정보</h1>
-        <p class="lead">양식의 <b>■가입통신사 · 신청상품</b>을 보고 회사 → 정책 구분 → 상품 줄 순서로 채웁니다. <b>가장 중요한 단계</b>입니다.</p>
+        <p class="lead">양식의 <b>■가입통신사 · 신청상품</b>을 보고 회사 → 지역 선택 → 상품 줄 순서로 채웁니다. <b>가장 중요한 단계</b>입니다.</p>
 
         <div class="keys">
           <h3><svg class="ic"><use href="#i-spark"/></svg>핵심만</h3>
           <ul>
             <li><svg class="ic"><use href="#i-check"/></svg><span>인터넷 <span class="v b">단독</span> · 인터넷+TV <span class="v b">DPS</span> · OSS 등 추가면 <span class="v b">+숫자</span></span></li>
-            <li><svg class="ic"><use href="#i-check"/></svg><span>정책 구분은 <span class="v">전국</span> <span class="muted">· SKB만 도매/소매</span></span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>지역 선택은 <span class="v">전국</span> <span class="muted">· SKB만 도매/소매</span></span></li>
             <li><svg class="ic"><use href="#i-check"/></svg><span>사은품 현금 금액은 <b>인터넷(상품1) 행에만</b></span></li>
           </ul>
         </div>
@@ -1856,7 +1858,7 @@ details.qa .a .where:hover{background:var(--brand-50); color:var(--brand-600);}
         </div>
 
         <div class="sec">
-          <h2>② 정책 구분</h2>
+          <h2>② 지역 선택</h2>
           <div class="rule">
             <div><span class="if">SKB 외 전 통신사</span><span class="then"><span class="v">전국</span></span></div>
             <div><span class="if">SKB</span><span class="then">도매 / 소매_일반 / 소매_소상공인 <span class="muted">중 상품에 맞게</span></span></div>
@@ -1939,7 +1941,7 @@ details.qa .a .where:hover{background:var(--brand-50); color:var(--brand-600);}
               <div class="a"><b>KT 인터넷</b>은 와이파이 유·무를 고르고, <b>SK · LG 인터넷</b>은 할인탭 선택이 없습니다. <b>TV</b>는 통신사와 관계없이 셋탑 종류를 고릅니다.</div></details>
             <details class="qa"><summary><span class="q">Q</span>SK 휴대폰을 쓰는 고객이에요. 결합은 어디서 해요?<svg class="ic chev"><use href="#i-down"/></svg></summary>
               <div class="a">SK 인터넷 상품 줄의 <b>부가서비스</b>에서 <b>요즘가족결합</b>을 고릅니다. 이미 SK 휴대폰을 쓰는 고객은 새로 가입하는 SK 인터넷과 결합할 수 있습니다. <b>요즘우리집결합</b>은 인터넷과 TV, 홈상품끼리의 기본 결합입니다. KT · LG는 부가서비스에 선택할 항목이 없습니다.</div></details>
-            <details class="qa"><summary><span class="q">Q</span>정책구분에 전국이 안 뜨고 다른 게 떠요.<svg class="ic chev"><use href="#i-down"/></svg></summary>
+            <details class="qa"><summary><span class="q">Q</span>지역 선택에 전국이 안 뜨고 다른 게 떠요.<svg class="ic chev"><use href="#i-down"/></svg></summary>
               <div class="a"><b>SKB만</b> 도매 / 소매_일반 / 소매_소상공인이 뜹니다. SKB는 접수 상품에 맞게 고르고, <b>그 외 모든 통신사는 전국</b>입니다.</div></details>
           </div>
         </div>
@@ -1980,7 +1982,7 @@ details.qa .a .where:hover{background:var(--brand-50); color:var(--brand-600);}
         <div class="sec">
           <h2>유심동판 상품 선택 <small>KT 기준 — 약정 · 할인탭 · 부가서비스는 통신사마다 다릅니다</small></h2>
           <div class="fields two">
-            <div class="f"><div class="f-n">회사 / 정책</div><div class="f-v"><span class="v b">모바일</span> · <span class="v">단독</span> · 정책구분 <span class="v">MNP</span></div></div>
+            <div class="f"><div class="f-n">회사 / 지역</div><div class="f-v"><span class="v b">모바일</span> · <span class="v">단독</span> · 지역 선택 <span class="v">MNP</span></div></div>
             <div class="f"><div class="f-n">1. 상품선택</div><div class="f-v">통신사 선택 <span class="muted">(KT / SKT / LG 등)</span></div></div>
             <div class="f"><div class="f-n">2. 상품옵션</div><div class="f-v">동판 또는 가족동판 — 유선상품과 연계된 <b>"동판-○○"</b> <span class="muted">· 아래 표 참고</span></div></div>
             <div class="f"><div class="f-n">3. 약정선택</div><div class="f-v">결합종류</div></div>
@@ -2006,7 +2008,7 @@ details.qa .a .where:hover{background:var(--brand-50); color:var(--brand-600);}
           <h2>자주 묻는 질문</h2>
           <div class="qas">
             <details class="qa"><summary><span class="q">Q</span>유심동판은 회사 선택을 뭘로 해요?<svg class="ic chev"><use href="#i-down"/></svg></summary>
-              <div class="a">회사 선택은 <b>모바일</b>, 정책구분은 <b>MNP</b>(유심동판=번호이동이므로 필수)입니다. 상품선택 드롭박스에서 실제 통신사(KT 등)를 지정하고, 상품옵션에서 "동판-○○" 항목을 선택합니다.</div></details>
+              <div class="a">회사 선택은 <b>모바일</b>, 지역 선택은 <b>MNP</b>(유심동판=번호이동이므로 필수)입니다. 상품선택 드롭박스에서 실제 통신사(KT 등)를 지정하고, 상품옵션에서 "동판-○○" 항목을 선택합니다.</div></details>
             <details class="qa"><summary><span class="q">Q</span>고객명 속성 칸에는 뭘 적어요?<svg class="ic chev"><use href="#i-down"/></svg></summary>
               <div class="a">유심동판이면 <b>동판</b>, OSS면 <b>OSS</b>, 둘 다면 <b>동판/OSS</b>처럼 '/'로 구분해 적습니다. (1단계 고객명)</div></details>
           </div>
@@ -2053,7 +2055,7 @@ details.qa .a .where:hover{background:var(--brand-50); color:var(--brand-600);}
           <h2>첨부파일</h2>
           <div class="rule">
             <div><span class="if">일반 접수 (대부분)</span><span class="then"><b>첨부 없이 바로 저장</b></span></div>
-            <div><span class="if">사업자명의 · 가족결합 등 특이사항</span><span class="then">첨부파일 1~4에 개별 첨부 <span class="muted">· 4개 넘으면 압축해 하나로</span></span></div>
+            <div><span class="if">사업자명의 · 가족결합 등 특이사항</span><span class="then"><b>여러 파일 한번에</b>에서 고르거나 끌어다 놓기 <span class="muted">· 첨부파일 1~6에 순서대로 들어감 · 한 건에 6개까지</span></span></div>
           </div>
           <details class="acc" style="margin-top:12px;">
             <summary><svg class="ic"><use href="#i-file"/></svg>접수 후에 첨부하려면 (후첨부)<svg class="ic chev"><use href="#i-down"/></svg></summary>
@@ -2062,6 +2064,7 @@ details.qa .a .where:hover{background:var(--brand-50); color:var(--brand-600);}
                 <li><div><b>고객관리 ▸ 개인 고객관리</b></div></li>
                 <li><div>고객리스트에서 <b>인터넷 행</b>의 왼쪽 수정박스 체크</div></li>
                 <li><div>맨 아래 <span class="ui">파일첨부</span> → 첨부 팝업에서 진행</div></li>
+                <li><div>인터넷 행 고객명 ▸ 이력등록에서 상담구분 <b>증빙첨부</b>로 첨부했다고 답변 <span class="hint"><a href="#" data-go="i2">상담구분 고르기</a></span></div></li>
               </ol>
           <div class="shot-card" style="margin-top:14px;">
             <div class="shot-bar"><i></i><i></i><i></i><span>고객관리 ▸ 개인 고객관리</span><span class="zoom"><svg class="ic"><use href="#i-zoom"/></svg>누르면 크게</span></div>
@@ -2079,23 +2082,24 @@ details.qa .a .where:hover{background:var(--brand-50); color:var(--brand-600);}
         </div>
 
         <div class="sec">
-          <h2>저장 전 최종 점검 <small>가장 자주 틀리는 12가지</small></h2>
+          <h2>저장 전 최종 점검 <small>가장 자주 틀리는 13가지</small></h2>
           <div class="check" data-check>
             <label class="ck"><input type="checkbox"><span><b>고객인증</b> — 0.협력점★ + 고객 명의 휴대폰 통신사를 적었나요?</span></label>
             <label class="ck"><input type="checkbox"><span><b>물류관리</b> — 0.해당없음인가요? <span class="muted">유심동판이어도 동일</span></span></label>
             <label class="ck"><input type="checkbox"><span><b>주소증빙</b> — 0.협력점인가요?</span></label>
             <label class="ck"><input type="checkbox"><span><b>이미징처리</b> — 1.미인증인가요? <span class="muted">KT 직접인증 시만 2.인증완료</span></span></label>
             <label class="ck"><input type="checkbox"><span><b>개통기한</b> — 익월 말일로 설정했나요?</span></label>
-            <label class="ck"><input type="checkbox"><span><b>정책 구분</b> — 전국인가요? <span class="muted">SKB만 도매/소매 구분</span></span></label>
+            <label class="ck"><input type="checkbox"><span><b>지역 선택</b> — 전국인가요? <span class="muted">SKB만 도매/소매 구분</span></span></label>
             <label class="ck"><input type="checkbox"><span><b>KT · LG</b> 접수라면 고객 이메일을 넣었나요?</span></label>
             <label class="ck"><input type="checkbox"><span><b>사은품 금액</b>이 인터넷(상품1) 행에만 있나요? <span class="muted">중복 기재 시 중복지급</span></span></label>
             <label class="ck"><input type="checkbox"><span><b>사은품 지급처</b>를 골랐나요? <span class="muted">웨이브넷지급 / 유치자지급</span></span></label>
             <label class="ck"><input type="checkbox"><span><b>부가상품(OSS)</b>을 같이 접수한다면 DPS+1 등 +숫자를 골랐나요?</span></label>
-            <label class="ck"><input type="checkbox"><span><b>유심동판</b>이라면 회사선택 모바일 + 정책구분 MNP인가요?</span></label>
+            <label class="ck"><input type="checkbox"><span><b>유심동판</b>이라면 회사선택 모바일 + 지역 선택 MNP인가요?</span></label>
             <label class="ck"><input type="checkbox"><span><b>비고 사항</b>에 접수양식 전체를 붙여넣었나요?</span></label>
-            <div class="check-f"><span class="meter"><i></i></span><span class="cnt">0 / 12 확인</span><button type="button">전체 해제</button></div>
+            <label class="ck"><input type="checkbox"><span><b>개인정보 동의</b> 두 칸을 체크했나요? <span class="muted">수집·이용 / 제3자 제공 · 둘 다 필수</span></span></label>
+            <div class="check-f"><span class="meter"><i></i></span><span class="cnt">0 / 13 확인</span><button type="button">전체 해제</button></div>
           </div>
-          <div class="co co-ok"><svg class="ic"><use href="#i-check"/></svg><div>모두 확인했다면 <b>저장하기</b>를 눌러 접수를 마칩니다.</div></div>
+          <div class="co co-ok"><svg class="ic"><use href="#i-check"/></svg><div>저장하기 버튼 위 <b>개인정보 수집·이용 / 제3자 제공 동의</b>를 고객 동의를 확인한 뒤 체크하고, <b>저장하기</b>를 눌러 접수를 마칩니다.</div></div>
         </div>
 
         <div class="sec">
@@ -2133,7 +2137,8 @@ details.qa .a .where:hover{background:var(--brand-50); color:var(--brand-600);}
           <h2>이력 남기는 순서</h2>
           <ol class="steps card">
             <li><div><b>고객관리 ▸ 개인 고객관리</b>에서 고객을 찾습니다
-              <span class="hint">요청 건은 왼쪽 <span class="t" style="background:#e0457a;color:#fff">VOC</span> <span class="t" style="background:#f08c00;color:#fff">회신</span> 태그로 표시되고, 회신 건은 리스트 맨 위로 올라옵니다</span></div></li>
+              <span class="hint">요청 건은 왼쪽 <span class="t" style="background:#e0457a;color:#fff">VOC</span> <span class="t" style="background:#f08c00;color:#fff">회신</span> 태그로 표시되고, 회신 건은 리스트 맨 위로 올라옵니다</span>
+              <span class="hint">리스트 위쪽 <span class="ui ghost">회신목록</span>은 회신이 떠 있는 고객만, <span class="ui ghost">회신숨김</span>은 그 고객을 빼고 보여줍니다</span></div></li>
             <li><div><b>인터넷 행의 고객명</b>을 클릭합니다 <span class="hint">유심동판 고객은 모바일 행 — 아래 참고</span></div></li>
             <li><div><b>상담구분</b> 드롭박스에서 상황에 맞는 항목을 고릅니다 <span class="hint"><a href="#" data-go="i2">어떤 걸 고를지 → 2단계</a></span></div></li>
             <li><div><b>내용</b>을 입력하고 이력을 등록합니다</div></li>
@@ -2184,14 +2189,15 @@ details.qa .a .where:hover{background:var(--brand-50); color:var(--brand-600);}
             <div><span class="if"><b>사은품 입금 · 당일입금</b> 요청 <span class="muted">(당일입금은 개통완료 · 오후 6시 전)</span></span><span class="then">이력 없이 <a href="#" data-go="i4"><b>입금요청(협력점)</b> 버튼</a></span></div>
             <div><span class="if">리스트에 <span class="t" style="background:#f08c00;color:#fff">회신</span> — 웨이브넷의 <b>회신요청에 답할 때</b></span><span class="then"><span class="v b">회신답변</span></span></div>
             <div><span class="if">리스트에 <span class="t" style="background:#e0457a;color:#fff">VOC</span> — 고객 <b>불만·민원</b>에 답할 때</span><span class="then"><span class="v b">VOC 답변</span> <span class="muted">· <a href="#" data-go="i3">SR 처리양식</a>대로</span></span></div>
+            <div><span class="if"><b>증빙서류를 나중에 첨부</b>하고 알릴 때</span><span class="then"><span class="v b">증빙첨부</span> <span class="muted">· 파일첨부 먼저</span></span></div>
             <div><span class="if">사은 <b>금액 · 계좌 · 지급처</b>를 바꿀 때</span><span class="then"><span class="v b">사은품요청</span></span></div>
             <div><span class="if">웨이브넷에 알리지 않고 <b>기록만 남길 때</b></span><span class="then"><span class="v b">고객메모</span></span></div>
           </div>
-          <div class="co co-info"><svg class="ic"><use href="#i-info"/></svg><div><b>이미징첨부요청 · 주소증빙요청 · 해피콜요청</b>은 협력점이 쓰지 않는 상담구분입니다.</div></div>
+          <div class="co co-info"><svg class="ic"><use href="#i-info"/></svg><div><b>이미징첨부요청 · 해피콜요청</b>은 협력점이 쓰지 않는 상담구분입니다.</div></div>
         </div>
 
         <div class="sec">
-          <h2>상담구분별 설명 <small>협력점이 쓰는 5가지</small></h2>
+          <h2>상담구분별 설명 <small>협력점이 쓰는 6가지</small></h2>
           <div class="kinds">
             <div class="kind main">
               <h3>상부요청 <span class="t t-in">가장 많이 사용</span></h3>
@@ -2210,6 +2216,12 @@ details.qa .a .where:hover{background:var(--brand-50); color:var(--brand-600);}
               <dl><dt>언제</dt><dd>고객이 고객센터를 통해 <b>불만·민원(VOC)</b>을 제기했을 때</dd>
                   <dt>내용</dt><dd>민원에 대한 답변(복명) — <a href="#" data-go="i3">통신사별 SR 처리양식</a>대로</dd>
                   <dt>흐름</dt><dd>리스트에 VOC 태그 → 인터넷 행 고객명 → VOC 답변으로 복명</dd></dl>
+            </div>
+            <div class="kind">
+              <h3>증빙첨부</h3>
+              <dl><dt>언제</dt><dd>접수 때 첨부하지 못했거나 증빙서류가 필요하다고 해서 <b>나중에 첨부했을 때</b></dd>
+                  <dt>내용</dt><dd>첨부했다는 답변</dd>
+                  <dt>흐름</dt><dd>인터넷 행 체크 → 맨 아래 파일첨부 → 인터넷 행 고객명 → 증빙첨부로 답변</dd></dl>
             </div>
             <div class="kind">
               <h3>사은품요청</h3>
@@ -2232,8 +2244,8 @@ details.qa .a .where:hover{background:var(--brand-50); color:var(--brand-600);}
               <div class="a"><b>상부요청</b>은 협력점이 웨이브넷으로 변경·요청을 보낼 때(협력점이 먼저 등록), <b>회신답변</b>은 웨이브넷이 회신요청한 건에 협력점이 답변할 때 씁니다.</div></details>
             <details class="qa"><summary><span class="q">Q</span>상부요청·회신답변은 어느 행에서 하나요? TV 내용인데요.<svg class="ic chev"><use href="#i-down"/></svg></summary>
               <div class="a">내용이 TV·부가상품이어도 <b>각각 따로 추가등록한 것이 아니라면</b> 항상 <b>인터넷 행의 고객명</b>을 클릭해 진행합니다. 웨이브넷도 인터넷 탭을 우선으로 회신요청합니다.</div></details>
-            <details class="qa"><summary><span class="q">Q</span>이미징첨부요청·주소증빙요청·해피콜요청은 협력점이 안 쓰는 거 맞죠?<svg class="ic chev"><use href="#i-down"/></svg></summary>
-              <div class="a">네, 맞습니다. 이 세 항목은 <b>협력점에서 사용하지 않는</b> 상담구분입니다.</div></details>
+            <details class="qa"><summary><span class="q">Q</span>이미징첨부요청·해피콜요청은 협력점이 안 쓰는 거 맞죠?<svg class="ic chev"><use href="#i-down"/></svg></summary>
+              <div class="a">네, 맞습니다. 이 두 항목은 <b>협력점에서 사용하지 않는</b> 상담구분입니다.</div></details>
             <details class="qa"><summary><span class="q">Q</span>긴급한 건은 어떻게 처리해요?<svg class="ic chev"><use href="#i-down"/></svg></summary>
               <div class="a">1차 소통은 이력등록(<b>상부요청</b>)으로 가능하지만, 설치기사 현장방문 중 상품변경 등 <b>긴급 건이나 상세한 질의응답은 청약톡방</b>을 이용하면 양측의 소통이 원활합니다.</div></details>
           </div>

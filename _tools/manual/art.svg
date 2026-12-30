@@ -1,0 +1,12 @@
+<svg class="art" viewBox="0 20 340 240" aria-hidden="true" focusable="false">
+<g transform="rotate(-6 96 130)"><rect x="26" y="38" width="136" height="172" rx="14" fill="#fff"/>
+<rect x="44" y="58" width="60" height="12" rx="6" fill="#003a6a"/>
+<g fill="#003a6a"><rect x="44" y="88" width="8" height="8" rx="2"/><rect x="44" y="112" width="8" height="8" rx="2"/><rect x="44" y="136" width="8" height="8" rx="2"/><rect x="44" y="160" width="8" height="8" rx="2"/></g>
+<g fill="#cfe3f0"><rect x="60" y="87" width="82" height="10" rx="5"/><rect x="60" y="111" width="62" height="10" rx="5"/><rect x="60" y="135" width="88" height="10" rx="5"/><rect x="60" y="159" width="48" height="10" rx="5"/></g></g>
+<path d="M150 74c18-22 38-24 54-10" fill="none" stroke="#003a6a" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/>
+<path d="M196 54l10 11-14 5" fill="none" stroke="#003a6a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="156" y="86" width="168" height="126" rx="14" fill="#fff"/><path d="M156 100a14 14 0 0 1 14-14h140a14 14 0 0 1 14 14v10H156z" fill="#003a6a"/>
+<g><rect x="168" y="120" width="144" height="22" rx="6" fill="#f3f684"/><rect x="168" y="148" width="144" height="22" rx="6" fill="#f9c3df"/><rect x="168" y="176" width="144" height="22" rx="6" fill="#eaf3f9"/>
+<g fill="#003a6a" opacity=".55"><rect x="178" y="127" width="42" height="8" rx="4"/><rect x="178" y="155" width="52" height="8" rx="4"/><rect x="178" y="183" width="36" height="8" rx="4"/></g></g>
+<g transform="rotate(5 268 214)"><rect x="216" y="196" width="104" height="38" rx="19" fill="#ffd84d"/><path d="M233 215l6 6 11-12" fill="none" stroke="#003a6a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><text x="260" y="221" font-size="17" font-family="NanumSquareRound" fill="#003a6a">준비됨</text></g>
+</svg>

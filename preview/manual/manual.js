@@ -94,6 +94,7 @@
     root.style.setProperty('--tocTop', $('.top').getBoundingClientRect().bottom + 'px');
     res.hidden = false; res.scrollTop = 0; q.setAttribute('aria-expanded', 'true');
   }
+  $$('.try button').forEach(function(b){ b.addEventListener('click', function(e){ e.stopPropagation(); q.value = b.textContent; q.focus(); find(); }); });
   q.addEventListener('input', find); q.addEventListener('focus', find);
   q.addEventListener('keydown', function(e){
     var as = $$('a', res);

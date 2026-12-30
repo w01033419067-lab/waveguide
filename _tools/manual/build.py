@@ -30,6 +30,15 @@ TOC = [
     ('부록', ['forms', 'carriers', 'messages', 'changes']),
 ]
 ORDER = [p for _, ps in TOC for p in ps]
+# 장마다 붙는 그림(선 하나로 그린 아이콘)
+ICON = dict(zip([t for t, _ in TOC], [
+    '<path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/>',
+    '<path d="M14 4H6v16h12v-6M9 14l1-4 8-8 3 3-8 8z"/>',
+    '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2 .8 3 2.700 3 5.500"/>',
+    '<circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5.500 5.500"/>',
+    '<path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/>']))
+FIND = ('<div class="find"><input id="q" type="search" placeholder="칸 이름, 화면 문구로 찾기" aria-label="사용설명서 검색" autocomplete="off" '
+        'role="combobox" aria-expanded="false" aria-controls="res"><ul id="res" role="listbox" hidden></ul></div>')
 TAG = {'필수': 'r', '확인': 'y', '입력': 'b', '비움': 'g'}
 
 
@@ -77,6 +86,8 @@ class Page:
                            lambda k, f=getattr(self, name): f(k[1], k[2]), inner, flags=re.S)
         inner = re.sub(r'\[\[form ([\w-]+) \| ([^\]]+)\]\]', self.form, inner)
         inner = re.sub(r'\[\[copy ([\w-]+) \| ([^\]]+)\]\]', lambda k: self.copy(k[1], k[2]), inner)
+        inner = re.sub(r'<ul class="chk">.*?</ul>', lambda k: re.sub(
+            r'<li>(.*?)</li>', r'<li><label><input type="checkbox"><span>\1</span></label></li>', k[0]), inner, flags=re.S)
         assert '[[' not in inner, inner[inner.index('[['):][:80]
         rest = re.sub(r'<table.*?</table>', ' ', inner, flags=re.S)
         self.index.append([self.key + '.html#' + self.sec, h2, self.title, plain(rest)])
@@ -164,7 +175,7 @@ TROUBLE = '<table class="trouble"><thead><tr><th>이럴 때</th><th>이유</th><
 def toc(pages, cur):
     out = ''
     for name, keys in TOC:
-        out += '<h2>%s</h2><ul>' % name
+        out += '<h2>%s</h2><ul>' % name.split('. ')[-1]
         for k in keys:
             p = pages[k]
             out += '<li><a href="%s.html"%s>%s</a>' % (k, ' class="cur" aria-current="page"' if k == cur else '', p.title)
@@ -197,8 +208,8 @@ def main():
                 nav += '<a href="%s.html"><small>이전</small>%s</a>' % (ORDER[i - 1], pages[ORDER[i - 1]].title)
             if i + 1 < len(ORDER):
                 nav += '<a class="nx" href="%s.html"><small>다음</small>%s</a>' % (ORDER[i + 1], pages[ORDER[i + 1]].title)
-        head = '' if k == 'index' else '<p class="where">%s</p><h1>%s</h1><p class="lead">%s</p>%s' % (
-            chapter[k], p.title, p.meta['lead'],
+        head = '' if k == 'index' else '<header class="ph"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg><div><p class="where">%s</p><h1>%s</h1></div><p class="lead">%s</p>%s</header>' % (
+            ICON[chapter[k]], chapter[k].split('. ')[-1], p.title, p.meta['lead'],
             '<dl class="meta">%s</dl>' % ''.join('<dt>%s</dt><dd>%s</dd>' % (n, p.meta[m]) for n, m in
                                                 (('메뉴 위치', 'menu'), ('준비물', 'need')) if m in p.meta)
             if 'menu' in p.meta or 'need' in p.meta else '')
@@ -206,7 +217,7 @@ def main():
         page = (shell.replace('{{title}}', p.title + ' · 웹전산 사용설명서' if k != 'index' else '웹전산 사용설명서')
                 .replace('{{toc}}', toc(pages, k)).replace('{{body}}', head + p.body)
                 .replace('{{nav}}', '<nav class="pn" aria-label="이전 · 다음">%s</nav>' % nav if nav else '')
-                .replace('{{assets}}', A).replace('{{key}}', k))
+                .replace('{{topfind}}', '' if k == 'index' else FIND).replace('{{find}}', FIND).replace('{{art}}', read('art.svg')).replace('{{assets}}', A).replace('{{key}}', k))
         page = page.replace('{A}', A)
         assert '{{' not in page, k
         with open(os.path.join(OUT, k + '.html'), 'w', encoding='utf8') as f:

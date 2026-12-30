@@ -178,3 +178,4 @@ h1.big{font-size:32px;}
 @media print{ .find,.menu,.pn,.copy{display:none;} .form pre{max-height:none;} }
 /* 좁은 화면: 가로로 긴 입력 화면은 줄이지 않고 옆으로 밀어 본다 */
 @media (max-width:640px){ .pic{overflow-x:auto; margin:0 -16px; padding:6px 16px;} .pic .shot:has(.pin){width:760px;} }
+.cap{margin:6px 0 14px; color:var(--ink-3); font-size:13.5px;}

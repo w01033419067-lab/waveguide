@@ -23,7 +23,7 @@ OUT = os.path.join(ROOT, 'preview', 'manual')
 A = '../../assets/'
 
 TOC = [
-    ('1. 시작하기', ['start']),
+    ('1. 시작하기', ['start', 'menu']),
     ('2. 고객등록', ['auto', 'usim', 'manual']),
     ('3. 개인 고객관리', ['list', 'history', 'pay']),
     ('4. 조회 · 기타', ['avail', 'report']),

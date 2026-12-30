@@ -31,6 +31,7 @@ TOC = [
     ('부록', ['forms', 'carriers', 'messages', 'changes']),
 ]
 ORDER = [p for _, ps in TOC for p in ps]
+CH = {t: i + 1 for i, (t, _) in enumerate(TOC)}
 # 장마다 붙는 그림(선 하나로 그린 아이콘)
 ICON = dict(zip([t for t, _ in TOC], [
     '<path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/>',
@@ -40,6 +41,8 @@ ICON = dict(zip([t for t, _ in TOC], [
     '<path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/>']))
 FIND = ('<div class="find"><input id="q" type="search" placeholder="칸 이름, 화면 문구로 찾기" aria-label="사용설명서 검색" autocomplete="off" '
         'role="combobox" aria-expanded="false" aria-controls="res"><ul id="res" role="listbox" hidden></ul></div>')
+# 어느 장에서나 같은 색으로 보이는 말. 통신사는 표 머리와 양식 제목에서만 칠한다
+WORDS = {'인터넷 줄': 'w-net', '모바일 줄': 'w-mob', '노란 줄': 'w-yel', '분홍 줄': 'w-pink'}
 TAG = {'필수': 'r', '확인': 'y', '입력': 'b', '비움': 'g'}
 
 
@@ -170,13 +173,29 @@ class Page:
             m[1], m[2], self.copy(m[1], '양식 복사'), html.escape(m[2]), html.escape(text))
 
 
+def paint(t):
+    out, skip = '', 0
+    for part in re.split(r'(<[^>]+>)', t):
+        if part.startswith('<'):
+            if re.match(r'<(textarea|pre|h1|h2|button)\b', part):
+                skip += 1
+            elif re.match(r'</(textarea|pre|h1|h2|button)>', part):
+                skip -= 1
+        elif not skip:
+            part = re.sub('|'.join(WORDS), lambda m: '<span class="%s">%s</span>' % (WORDS[m[0]], m[0]), part)
+        out += part
+    out = out.replace('<b>필수</b>', '<b class="w-must">필수</b>')
+    return re.sub(r'(<thead>.*?</thead>|<tr class="grp">.*?</tr>|<div class="fh"><h3>.*?</h3>)', lambda m: re.sub(
+        r'>(KT|SKT / B|SKT|SKB|SK|LG)\b', lambda k: '><span class="c-%s">%s</span>' % (k[1][:2].lower(), k[1]), m[0]), out, flags=re.S)
+
+
 TROUBLE = '<table class="trouble"><thead><tr><th>이럴 때</th><th>이유</th><th>할 일</th></tr></thead><tbody>\n%s</tbody></table>'
 
 
 def toc(pages, cur):
     out = ''
     for name, keys in TOC:
-        out += '<h2>%s</h2><ul>' % name.split('. ')[-1]
+        out += '<h2 class="ch%d">%s</h2><ul>' % (CH[name], name.split('. ')[-1])
         for k in keys:
             p = pages[k]
             out += '<li><a href="%s.html"%s>%s</a>' % (k, ' class="cur" aria-current="page"' if k == cur else '', p.title)
@@ -216,7 +235,7 @@ def main():
             if 'menu' in p.meta or 'need' in p.meta else '')
         head = re.sub(r'\[\[copy ([\w-]+) \| ([^\]]+)\]\]', lambda m: p.copy(m[1], m[2]), head)
         page = (shell.replace('{{title}}', p.title + ' · 웹전산 사용설명서' if k != 'index' else '웹전산 사용설명서')
-                .replace('{{toc}}', toc(pages, k)).replace('{{body}}', head + p.body)
+                .replace('{{toc}}', toc(pages, k)).replace('{{body}}', head + paint(p.body)).replace('{{ch}}', 'ch%d' % CH[chapter[k]] if k != 'index' else 'home')
                 .replace('{{nav}}', '<nav class="pn" aria-label="이전 · 다음">%s</nav>' % nav if nav else '')
                 .replace('{{topfind}}', '' if k == 'index' else FIND).replace('{{find}}', FIND).replace('{{art}}', read('art.svg')).replace('{{assets}}', A).replace('{{key}}', k))
         page = page.replace('{A}', A)

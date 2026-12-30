@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="manual.css">
 <script>if(new URLSearchParams(location.search).get('view')==='panel')document.documentElement.className='panel';</script>
 </head>
-<body data-page="auto">
+<body data-page="auto" class="ch2">
 <!-- PREVIEW-ONLY:START --><div class="sample"><span><b>미리보기</b>입니다. 운영 페이지에는 아직 반영되지 않은 내용이 있을 수 있습니다.</span> <a href="demo.html">웹전산에 실린 모습 예시</a></div><!-- PREVIEW-ONLY:END -->
 <header class="top">
   <button class="menu" type="button" aria-expanded="false" aria-controls="toc">목차</button>
@@ -30,7 +30,7 @@
 </header>
 <nav class="jump" aria-label="이 화면 설명"></nav>
 <div class="wrap">
-  <nav class="toc" id="toc" aria-label="목차"><h2>시작하기</h2><ul><li><a href="start.html">기본 흐름과 용어</a></li><li><a href="menu.html">메뉴 구성</a></li></ul><h2>고객등록</h2><ul><li><a href="auto.html" class="cur" aria-current="page">자동 고객등록 (유선)</a><ul><li><a href="#parts">화면 둘러보기</a></li><li><a href="#steps">이렇게 하세요</a></li><li><a href="#form">양식 작성</a></li><li><a href="#fields">칸 설명</a></li><li><a href="#check">등록 전에 확인하세요</a></li><li><a href="#trouble">이럴 땐 이렇게</a></li></ul></li><li><a href="usim.html">자동 고객등록 (유심동판)</a></li><li><a href="manual.html">고객등록 (수동)</a></li></ul><h2>개인 고객관리</h2><ul><li><a href="list.html">고객 목록</a></li><li><a href="detail.html">고객 상세 화면</a></li><li><a href="history.html">이력등록</a></li><li><a href="pay.html">입금요청</a></li><li><a href="biz.html">나이스 등록 · 회선 증설</a></li></ul><h2>조회 · 기타</h2><ul><li><a href="avail.html">인터넷 가용조회</a></li><li><a href="report.html">오류신고</a></li></ul><h2>부록</h2><ul><li><a href="forms.html">접수양식 모음</a></li><li><a href="carriers.html">통신사별 기준표</a></li><li><a href="messages.html">알림 문구별 해결법</a></li><li><a href="changes.html">변경 이력</a></li></ul></nav>
+  <nav class="toc" id="toc" aria-label="목차"><h2 class="ch1">시작하기</h2><ul><li><a href="start.html">기본 흐름과 용어</a></li><li><a href="menu.html">메뉴 구성</a></li></ul><h2 class="ch2">고객등록</h2><ul><li><a href="auto.html" class="cur" aria-current="page">자동 고객등록 (유선)</a><ul><li><a href="#parts">화면 둘러보기</a></li><li><a href="#steps">이렇게 하세요</a></li><li><a href="#form">양식 작성</a></li><li><a href="#fields">칸 설명</a></li><li><a href="#check">등록 전에 확인하세요</a></li><li><a href="#trouble">이럴 땐 이렇게</a></li></ul></li><li><a href="usim.html">자동 고객등록 (유심동판)</a></li><li><a href="manual.html">고객등록 (수동)</a></li></ul><h2 class="ch3">개인 고객관리</h2><ul><li><a href="list.html">고객 목록</a></li><li><a href="detail.html">고객 상세 화면</a></li><li><a href="history.html">이력등록</a></li><li><a href="pay.html">입금요청</a></li><li><a href="biz.html">나이스 등록 · 회선 증설</a></li></ul><h2 class="ch4">조회 · 기타</h2><ul><li><a href="avail.html">인터넷 가용조회</a></li><li><a href="report.html">오류신고</a></li></ul><h2 class="ch5">부록</h2><ul><li><a href="forms.html">접수양식 모음</a></li><li><a href="carriers.html">통신사별 기준표</a></li><li><a href="messages.html">알림 문구별 해결법</a></li><li><a href="changes.html">변경 이력</a></li></ul></nav>
   <main class="doc" id="top">
 <header class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H6v16h12v-6M9 14l1-4 8-8 3 3-8 8z"/></svg><div><p class="where">고객등록</p><h1>자동 고객등록 (유선)</h1></div><p class="lead">작성한 접수양식을 붙여넣어 고객을 등록하는 화면입니다. 여러 건을 한 번에 등록할 수 있습니다.</p><dl class="meta"><dt>메뉴 위치</dt><dd>고객관리 › 개인 고객관리 › 오른쪽 위 <span class="btn">자동고객등록</span></dd><dt>준비물</dt><dd>작성을 마친 유선 또는 유선+OSS 접수양식 <span class="cp"><button class="copy" type="button">유선 양식 복사</button><textarea hidden readonly aria-hidden="true">●유치자 상호/성함/연락처:
 ■고객명: 
@@ -112,7 +112,7 @@
 </section>
 <section id="steps"><h2>이렇게 하세요</h2>
 <div class="stage"><h3><i>1</i>붙여넣기</h3><ol><li><b>업체</b>에서 유선 또는 유선+OSS를 고릅니다.</li><li><b>원문</b> 칸에 접수양식을 붙여넣습니다(<kbd>Ctrl</kbd>+<kbd>V</kbd>). 바로 읽어서 칸이 채워집니다.</li></ol></div>
-<div class="stage"><h3><i>2</i>빨간 칸 채우기</h3><ol><li><span class="tag r">빨간 테두리</span> 칸을 모두 채웁니다. 비어 있으면 등록되지 않습니다.</li><li><span class="tag y">노란 테두리</span> 칸을 확인합니다. 비어 있어도 등록됩니다.</li><li>SK 결합이 필요하면 인터넷 줄의 <b>부가서비스</b>에서 고릅니다.</li></ol></div>
+<div class="stage"><h3><i>2</i>빨간 칸 채우기</h3><ol><li><span class="tag r">빨간 테두리</span> 칸을 모두 채웁니다. 비어 있으면 등록되지 않습니다.</li><li><span class="tag y">노란 테두리</span> 칸을 확인합니다. 비어 있어도 등록됩니다.</li><li>SK 결합이 필요하면 <span class="w-net">인터넷 줄</span>의 <b>부가서비스</b>에서 고릅니다.</li></ol></div>
 <div class="stage"><h3><i>3</i>등록</h3><ol><li>목록에 <b>준비됨</b>이 뜨면 원문과 결과를 한 번 대조합니다. <a href="#check">확인할 것</a></li><li><span class="btn dark">선택한 N건 등록하기</span>를 누릅니다.</li><li>완료 화면은 따로 없습니다. <b>개인 고객관리</b> 목록에 상품별로 줄이 나뉘어 추가됐는지 확인합니다.</li></ol></div>
 <div class="note"><h3>주의</h3><ul>
 <li><b>SK 결합은 자동으로 들어가지 않습니다.</b> 양식에 적었더라도 직접 골라야 합니다.</li>
@@ -155,7 +155,7 @@
 <tr id="fields-12"><th scope="row">사은계좌</th><td><span class="tag y">확인</span></td><td>웨이브넷지급일 때 사은품을 받을 계좌. 적은 그대로 저장됩니다.</td></tr>
 <tr id="fields-13"><th scope="row">납부</th><td><span class="tag ">자동</span></td><td>■자동이체를 적으면 계좌이체, 비우면 지로납부</td></tr>
 <tr class="grp"><th colspan="3">상품</th></tr>
-<tr id="fields-14"><th scope="row">부가서비스 (인터넷 줄)</th><td><span class="tag ">선택</span></td><td>SK 결합이 필요할 때만 고릅니다.<span class="sub">SK 휴대폰을 이미 쓰는 고객: 요즘가족결합</span><span class="sub">인터넷+TV 홈결합: 요즘우리집결합</span></td></tr>
+<tr id="fields-14"><th scope="row">부가서비스 (<span class="w-net">인터넷 줄</span>)</th><td><span class="tag ">선택</span></td><td>SK 결합이 필요할 때만 고릅니다.<span class="sub">SK 휴대폰을 이미 쓰는 고객: 요즘가족결합</span><span class="sub">인터넷+TV 홈결합: 요즘우리집결합</span></td></tr>
 </tbody></table>
 <div class="info"><h3>'본인인증'이라는 이름이 두 군데 있습니다</h3><p>양식의 <b>■본인인증</b>에 적은 휴대폰 통신사는 화면의 <b>인증통신사</b> 칸으로 들어갑니다. 화면의 <b>본인인증</b> 칸은 인증을 했는지(1.미인증 / 2.인증완료)만 고르는 칸입니다.</p></div>
 </section>
@@ -178,7 +178,7 @@
 <tr id="trouble-4"><th scope="row">비어 있음 · 등록은 됩니다</th><td data-l="이유">유선동판명의자나 사은계좌가 비어 있습니다.</td><td data-l="할 일">유선만 접수하면 유선동판명의자는 그대로 둡니다. 사은계좌는 확인하고 채웁니다.</td></tr>
 <tr id="trouble-5"><th scope="row">납부가 지로납부로 표시</th><td data-l="이유">■자동이체가 비어 있습니다.</td><td data-l="할 일">계좌이체 고객이면 은행, 계좌번호, 예금주를 채웁니다.</td></tr>
 <tr id="trouble-6"><th scope="row">이미 등록됨</th><td data-l="이유">고객관리에 같은 고객명이 있습니다.</td><td data-l="할 일">같은 고객을 두 번 등록하는 것이 아닌지 확인합니다.</td></tr>
-<tr id="trouble-7"><th scope="row">부가서비스가 비어 있음( - )</th><td data-l="이유">SK 결합은 양식에 적어도 자동으로 들어가지 않습니다.</td><td data-l="할 일">결합이 필요한 건이면 인터넷 줄 부가서비스에서 고릅니다.</td></tr>
+<tr id="trouble-7"><th scope="row">부가서비스가 비어 있음( - )</th><td data-l="이유">SK 결합은 양식에 적어도 자동으로 들어가지 않습니다.</td><td data-l="할 일">결합이 필요한 건이면 <span class="w-net">인터넷 줄</span> 부가서비스에서 고릅니다.</td></tr>
 <tr id="trouble-8"><th scope="row">예금주 조회에 실패해 지로납부로 등록됐습니다</th><td data-l="이유">등록할 때 ■자동이체 계좌가 예금주 조회를 통과하지 못했습니다.</td><td data-l="할 일">등록은 됐습니다. 팝업에 나온 고객의 자동이체 계좌를 확인합니다.<img class="popup" src="../assets/auto/auto-6-giro-popup.png" width="450" height="230" alt="예금주 조회에 실패해 1건이 지로납부로 등록됐다는 팝업"></td></tr>
 </tbody></table>
 </section>

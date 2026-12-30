@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="manual.css">
 <script>if(new URLSearchParams(location.search).get('view')==='panel')document.documentElement.className='panel';</script>
 </head>
-<body data-page="manual">
+<body data-page="manual" class="ch2">
 <!-- PREVIEW-ONLY:START --><div class="sample"><span><b>미리보기</b>입니다. 운영 페이지에는 아직 반영되지 않은 내용이 있을 수 있습니다.</span> <a href="demo.html">웹전산에 실린 모습 예시</a></div><!-- PREVIEW-ONLY:END -->
 <header class="top">
   <button class="menu" type="button" aria-expanded="false" aria-controls="toc">목차</button>
@@ -30,7 +30,7 @@
 </header>
 <nav class="jump" aria-label="이 화면 설명"></nav>
 <div class="wrap">
-  <nav class="toc" id="toc" aria-label="목차"><h2>시작하기</h2><ul><li><a href="start.html">기본 흐름과 용어</a></li><li><a href="menu.html">메뉴 구성</a></li></ul><h2>고객등록</h2><ul><li><a href="auto.html">자동 고객등록 (유선)</a></li><li><a href="usim.html">자동 고객등록 (유심동판)</a></li><li><a href="manual.html" class="cur" aria-current="page">고객등록 (수동)</a><ul><li><a href="#steps">이렇게 하세요</a></li><li><a href="#map">양식을 보고 어디에 적나요</a></li><li><a href="#customer">고객 정보</a></li><li><a href="#delivery">기타 · 배송 정보</a></li><li><a href="#payment">납부 정보</a></li><li><a href="#gift">사은품 정보</a></li><li><a href="#product">상품 정보</a></li><li><a href="#mnp">유심동판 추가등록</a></li><li><a href="#attach">첨부 · 동의 · 저장</a></li><li><a href="#check">저장 전에 확인하세요</a></li><li><a href="#trouble">이럴 땐 이렇게</a></li></ul></li></ul><h2>개인 고객관리</h2><ul><li><a href="list.html">고객 목록</a></li><li><a href="detail.html">고객 상세 화면</a></li><li><a href="history.html">이력등록</a></li><li><a href="pay.html">입금요청</a></li><li><a href="biz.html">나이스 등록 · 회선 증설</a></li></ul><h2>조회 · 기타</h2><ul><li><a href="avail.html">인터넷 가용조회</a></li><li><a href="report.html">오류신고</a></li></ul><h2>부록</h2><ul><li><a href="forms.html">접수양식 모음</a></li><li><a href="carriers.html">통신사별 기준표</a></li><li><a href="messages.html">알림 문구별 해결법</a></li><li><a href="changes.html">변경 이력</a></li></ul></nav>
+  <nav class="toc" id="toc" aria-label="목차"><h2 class="ch1">시작하기</h2><ul><li><a href="start.html">기본 흐름과 용어</a></li><li><a href="menu.html">메뉴 구성</a></li></ul><h2 class="ch2">고객등록</h2><ul><li><a href="auto.html">자동 고객등록 (유선)</a></li><li><a href="usim.html">자동 고객등록 (유심동판)</a></li><li><a href="manual.html" class="cur" aria-current="page">고객등록 (수동)</a><ul><li><a href="#steps">이렇게 하세요</a></li><li><a href="#map">양식을 보고 어디에 적나요</a></li><li><a href="#customer">고객 정보</a></li><li><a href="#delivery">기타 · 배송 정보</a></li><li><a href="#payment">납부 정보</a></li><li><a href="#gift">사은품 정보</a></li><li><a href="#product">상품 정보</a></li><li><a href="#mnp">유심동판 추가등록</a></li><li><a href="#attach">첨부 · 동의 · 저장</a></li><li><a href="#check">저장 전에 확인하세요</a></li><li><a href="#trouble">이럴 땐 이렇게</a></li></ul></li></ul><h2 class="ch3">개인 고객관리</h2><ul><li><a href="list.html">고객 목록</a></li><li><a href="detail.html">고객 상세 화면</a></li><li><a href="history.html">이력등록</a></li><li><a href="pay.html">입금요청</a></li><li><a href="biz.html">나이스 등록 · 회선 증설</a></li></ul><h2 class="ch4">조회 · 기타</h2><ul><li><a href="avail.html">인터넷 가용조회</a></li><li><a href="report.html">오류신고</a></li></ul><h2 class="ch5">부록</h2><ul><li><a href="forms.html">접수양식 모음</a></li><li><a href="carriers.html">통신사별 기준표</a></li><li><a href="messages.html">알림 문구별 해결법</a></li><li><a href="changes.html">변경 이력</a></li></ul></nav>
   <main class="doc" id="top">
 <header class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H6v16h12v-6M9 14l1-4 8-8 3 3-8 8z"/></svg><div><p class="where">고객등록</p><h1>고객등록 (수동)</h1></div><p class="lead">접수양식을 보며 칸을 하나씩 채워 등록하는 화면입니다. 자동등록이 어려운 접수에 사용합니다.</p><dl class="meta"><dt>메뉴 위치</dt><dd>고객관리 › 개인 고객관리 › 오른쪽 위 <span class="btn">고객등록</span></dd><dt>준비물</dt><dd>작성을 마친 접수양식 <span class="cp"><button class="copy" type="button">유선 양식 복사</button><textarea hidden readonly aria-hidden="true">●유치자 상호/성함/연락처:
 ■고객명: 
@@ -200,10 +200,10 @@
 <div class="note"><h3>주의</h3><p>사은품 금액을 TV나 부가상품 줄에도 적으면 <b>중복지급</b>될 수 있습니다.</p></div>
 <h3>입력 예시</h3>
 <div class="scroll" tabindex="0" role="region" aria-label="입력 예시 표"><table class="ex"><thead><tr><th>상품</th><th>옵션</th><th>약정</th><th>할인탭</th><th>부가서비스</th><th>회선</th><th>사은품</th></tr></thead><tbody>
-<tr class="grp"><th colspan="7">KT · DPS · 전국</th></tr>
+<tr class="grp"><th colspan="7"><span class="c-kt">KT</span> · DPS · 전국</th></tr>
 <tr><td>인터넷</td><td>에센스(1G)</td><td>3년약정</td><td>WIFI(AX)패키지</td><td></td><td>1</td><td>450,000</td></tr>
 <tr><td>TV</td><td>TV모든G(+1G)</td><td>3년약정</td><td>지니3셋탑</td><td></td><td>1</td><td></td></tr>
-<tr class="grp"><th colspan="7">SKT · DPS+1 · 전국 (OSS 동시 접수)</th></tr>
+<tr class="grp"><th colspan="7"><span class="c-sk">SKT</span> · DPS+1 · 전국 (OSS 동시 접수)</th></tr>
 <tr><td>인터넷</td><td>기가라이트(500M)+Wi</td><td>3년약정</td><td>없음</td><td>요즘우리집결합</td><td>1</td><td>500,000</td></tr>
 <tr><td>TV</td><td>All</td><td>3년약정</td><td>스마트3셋탑</td><td></td><td>1</td><td></td></tr>
 <tr><td>부가상품</td><td>원스톱해지(OSS)</td><td>없음</td><td>없음</td><td></td><td>1</td><td></td></tr>
@@ -213,7 +213,7 @@
 <p>유선만 접수하면 건너뜁니다. <a href="usim.html">자동 고객등록 (유심동판)</a>을 쓰면 더 빠릅니다.</p>
 <ol class="plain">
 <li>유선 접수를 저장합니다. 정보가 마킹돼 있으면 <a href="detail.html#customer">마킹해제</a>를 누릅니다.</li>
-<li>목록에서 <b>인터넷 줄의 고객명</b>을 누릅니다. 기존 정보가 들어옵니다.</li>
+<li>목록에서 <b><span class="w-net">인터넷 줄</span>의 고객명</b>을 누릅니다. 기존 정보가 들어옵니다.</li>
 <li>화면 아래쪽 고객 이력 위의 <span class="btn">고객추가등록</span>을 누릅니다.</li>
 <li>번호이동과 상품을 아래처럼 채우고 저장합니다.</li></ol>
 <div class="pic"><div class="shot" style="max-width:1095px"><img src="../assets/manual/reg-6-mnp.png" width="1095" height="137" alt="번호이동 칸들"><span class="pin no" data-n="1" style="left:21.4%;top:11.7%">1</span><span class="pin no" data-n="2" style="left:50.4%;top:83.9%">2</span><button class="open" type="button" aria-label="그림 크게 보기"></button></div>
@@ -244,7 +244,7 @@
 <table class="two"><thead><tr><th>접수</th><th>첨부</th></tr></thead><tbody>
 <tr id="attach-5"><th scope="row">일반 접수</th><td>첨부 없이 저장합니다.</td></tr>
 <tr id="attach-6"><th scope="row">사업자명의, 가족결합 등</th><td><b>여러 파일 한번에</b>에서 고르거나 그 칸에 끌어다 놓습니다. 빈 칸 1~6에 차례로 들어갑니다. 한 건에 6개까지입니다.</td></tr>
-<tr id="attach-7"><th scope="row">저장한 뒤 첨부할 때</th><td>개인 고객관리에서 <b>인터넷 줄</b>을 체크하고 맨 아래 <span class="btn">파일첨부</span>를 누릅니다. 첨부한 뒤 <a href="history.html#proof">증빙첨부</a> 이력을 남깁니다.</td></tr>
+<tr id="attach-7"><th scope="row">저장한 뒤 첨부할 때</th><td>개인 고객관리에서 <b><span class="w-net">인터넷 줄</span></b>을 체크하고 맨 아래 <span class="btn">파일첨부</span>를 누릅니다. 첨부한 뒤 <a href="history.html#proof">증빙첨부</a> 이력을 남깁니다.</td></tr>
 </tbody></table>
 </section>
 <section id="check"><h2>저장 전에 확인하세요</h2>

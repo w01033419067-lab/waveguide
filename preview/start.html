@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="manual.css">
 <script>if(new URLSearchParams(location.search).get('view')==='panel')document.documentElement.className='panel';</script>
 </head>
-<body data-page="start">
+<body data-page="start" class="ch1">
 <!-- PREVIEW-ONLY:START --><div class="sample"><span><b>미리보기</b>입니다. 운영 페이지에는 아직 반영되지 않은 내용이 있을 수 있습니다.</span> <a href="demo.html">웹전산에 실린 모습 예시</a></div><!-- PREVIEW-ONLY:END -->
 <header class="top">
   <button class="menu" type="button" aria-expanded="false" aria-controls="toc">목차</button>
@@ -30,7 +30,7 @@
 </header>
 <nav class="jump" aria-label="이 화면 설명"></nav>
 <div class="wrap">
-  <nav class="toc" id="toc" aria-label="목차"><h2>시작하기</h2><ul><li><a href="start.html" class="cur" aria-current="page">기본 흐름과 용어</a><ul><li><a href="#flow">기본 흐름</a></li><li><a href="#must">꼭 알아둘 5가지</a></li><li><a href="#colors">색상과 표시</a></li><li><a href="#terms">용어</a></li></ul></li><li><a href="menu.html">메뉴 구성</a></li></ul><h2>고객등록</h2><ul><li><a href="auto.html">자동 고객등록 (유선)</a></li><li><a href="usim.html">자동 고객등록 (유심동판)</a></li><li><a href="manual.html">고객등록 (수동)</a></li></ul><h2>개인 고객관리</h2><ul><li><a href="list.html">고객 목록</a></li><li><a href="detail.html">고객 상세 화면</a></li><li><a href="history.html">이력등록</a></li><li><a href="pay.html">입금요청</a></li><li><a href="biz.html">나이스 등록 · 회선 증설</a></li></ul><h2>조회 · 기타</h2><ul><li><a href="avail.html">인터넷 가용조회</a></li><li><a href="report.html">오류신고</a></li></ul><h2>부록</h2><ul><li><a href="forms.html">접수양식 모음</a></li><li><a href="carriers.html">통신사별 기준표</a></li><li><a href="messages.html">알림 문구별 해결법</a></li><li><a href="changes.html">변경 이력</a></li></ul></nav>
+  <nav class="toc" id="toc" aria-label="목차"><h2 class="ch1">시작하기</h2><ul><li><a href="start.html" class="cur" aria-current="page">기본 흐름과 용어</a><ul><li><a href="#flow">기본 흐름</a></li><li><a href="#must">꼭 알아둘 5가지</a></li><li><a href="#colors">색상과 표시</a></li><li><a href="#terms">용어</a></li></ul></li><li><a href="menu.html">메뉴 구성</a></li></ul><h2 class="ch2">고객등록</h2><ul><li><a href="auto.html">자동 고객등록 (유선)</a></li><li><a href="usim.html">자동 고객등록 (유심동판)</a></li><li><a href="manual.html">고객등록 (수동)</a></li></ul><h2 class="ch3">개인 고객관리</h2><ul><li><a href="list.html">고객 목록</a></li><li><a href="detail.html">고객 상세 화면</a></li><li><a href="history.html">이력등록</a></li><li><a href="pay.html">입금요청</a></li><li><a href="biz.html">나이스 등록 · 회선 증설</a></li></ul><h2 class="ch4">조회 · 기타</h2><ul><li><a href="avail.html">인터넷 가용조회</a></li><li><a href="report.html">오류신고</a></li></ul><h2 class="ch5">부록</h2><ul><li><a href="forms.html">접수양식 모음</a></li><li><a href="carriers.html">통신사별 기준표</a></li><li><a href="messages.html">알림 문구별 해결법</a></li><li><a href="changes.html">변경 이력</a></li></ul></nav>
   <main class="doc" id="top">
 <header class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/></svg><div><p class="where">시작하기</p><h1>기본 흐름과 용어</h1></div><p class="lead">웹전산으로 고객 한 명을 처리하는 전체 흐름과, 화면에서 자주 보는 표시를 설명합니다.</p></header><section id="flow"><h2>기본 흐름</h2>
 <div class="stage"><h3><i>1</i>접수 전</h3><ol><li>웹전산 맨 위 <a href="avail.html">가용조회</a>로 설치되는 주소인지 확인합니다.</li><li><a href="forms.html">접수양식</a>을 빈칸 없이 채웁니다.</li></ol></div>
@@ -41,8 +41,8 @@
 <ol class="plain">
 <li><b>사은품 현금은 인터넷(상품1) 줄에만</b> 적습니다. 다른 줄에도 적으면 중복지급될 수 있습니다.</li>
 <li><b>유심동판은 유선을 먼저</b> 등록합니다.</li>
-<li><b>SK 결합은 자동으로 들어가지 않습니다.</b> 인터넷 줄의 부가서비스에서 직접 고릅니다.</li>
-<li><b>요청과 회신은 상품에 맞는 줄의 고객명</b>에서 합니다. 유선은 인터넷 줄, 유심은 모바일 줄입니다.</li>
+<li><b>SK 결합은 자동으로 들어가지 않습니다.</b> <span class="w-net">인터넷 줄</span>의 부가서비스에서 직접 고릅니다.</li>
+<li><b>요청과 회신은 상품에 맞는 줄의 고객명</b>에서 합니다. 유선은 <span class="w-net">인터넷 줄</span>, 유심은 <span class="w-mob">모바일 줄</span>입니다.</li>
 <li><b>긴급한 건은 청약톡방에 먼저</b> 알리고 이력등록을 합니다.</li>
 </ol></section>
 <section id="colors"><h2>색상과 표시</h2>
@@ -54,8 +54,8 @@
 <tr id="colors-5"><th scope="row">○○ 못읽음</th><td>양식의 값을 읽지 못해 직접 넣어야 함</td></tr>
 <tr id="colors-6"><th scope="row">준비됨</th><td>빨간 칸이 없어 등록할 수 있음</td></tr>
 <tr id="colors-7"><th scope="row">이미 등록됨</th><td>고객관리에 같은 고객명이 있음</td></tr>
-<tr id="colors-8"><th scope="row"><span class="sw" style="background:#f3f684"></span>노란 줄</th><td>웨이브넷이 회신을 요청한 고객. <a href="history.html#which">회신답변</a>으로 답합니다.</td></tr>
-<tr id="colors-9"><th scope="row"><span class="sw" style="background:#f6a8d0"></span>분홍 줄</th><td>VOC(고객 불만 · 민원)가 온 고객. <a href="history.html#voc">VOC 답변</a>으로 답합니다.</td></tr>
+<tr id="colors-8"><th scope="row"><span class="w-yel">노란 줄</span></th><td>웨이브넷이 회신을 요청한 고객. <a href="history.html#which">회신답변</a>으로 답합니다.</td></tr>
+<tr id="colors-9"><th scope="row"><span class="w-pink">분홍 줄</span></th><td>VOC(고객 불만 · 민원)가 온 고객. <a href="history.html#voc">VOC 답변</a>으로 답합니다.</td></tr>
 </tbody></table>
 </section>
 <section id="terms"><h2>용어</h2>

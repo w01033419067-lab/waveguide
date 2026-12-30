@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="manual.css">
 <script>if(new URLSearchParams(location.search).get('view')==='panel')document.documentElement.className='panel';</script>
 </head>
-<body data-page="usim">
+<body data-page="usim" class="ch2">
 <!-- PREVIEW-ONLY:START --><div class="sample"><span><b>미리보기</b>입니다. 운영 페이지에는 아직 반영되지 않은 내용이 있을 수 있습니다.</span> <a href="demo.html">웹전산에 실린 모습 예시</a></div><!-- PREVIEW-ONLY:END -->
 <header class="top">
   <button class="menu" type="button" aria-expanded="false" aria-controls="toc">목차</button>
@@ -30,7 +30,7 @@
 </header>
 <nav class="jump" aria-label="이 화면 설명"></nav>
 <div class="wrap">
-  <nav class="toc" id="toc" aria-label="목차"><h2>시작하기</h2><ul><li><a href="start.html">기본 흐름과 용어</a></li><li><a href="menu.html">메뉴 구성</a></li></ul><h2>고객등록</h2><ul><li><a href="auto.html">자동 고객등록 (유선)</a></li><li><a href="usim.html" class="cur" aria-current="page">자동 고객등록 (유심동판)</a><ul><li><a href="#parts">화면 둘러보기</a></li><li><a href="#steps">이렇게 하세요</a></li><li><a href="#option">KT 옵션 고르기</a></li><li><a href="#form">양식 작성</a></li><li><a href="#fields">칸 설명</a></li><li><a href="#check">등록 전에 확인하세요</a></li><li><a href="#result">등록 결과</a></li><li><a href="#trouble">이럴 땐 이렇게</a></li></ul></li><li><a href="manual.html">고객등록 (수동)</a></li></ul><h2>개인 고객관리</h2><ul><li><a href="list.html">고객 목록</a></li><li><a href="detail.html">고객 상세 화면</a></li><li><a href="history.html">이력등록</a></li><li><a href="pay.html">입금요청</a></li><li><a href="biz.html">나이스 등록 · 회선 증설</a></li></ul><h2>조회 · 기타</h2><ul><li><a href="avail.html">인터넷 가용조회</a></li><li><a href="report.html">오류신고</a></li></ul><h2>부록</h2><ul><li><a href="forms.html">접수양식 모음</a></li><li><a href="carriers.html">통신사별 기준표</a></li><li><a href="messages.html">알림 문구별 해결법</a></li><li><a href="changes.html">변경 이력</a></li></ul></nav>
+  <nav class="toc" id="toc" aria-label="목차"><h2 class="ch1">시작하기</h2><ul><li><a href="start.html">기본 흐름과 용어</a></li><li><a href="menu.html">메뉴 구성</a></li></ul><h2 class="ch2">고객등록</h2><ul><li><a href="auto.html">자동 고객등록 (유선)</a></li><li><a href="usim.html" class="cur" aria-current="page">자동 고객등록 (유심동판)</a><ul><li><a href="#parts">화면 둘러보기</a></li><li><a href="#steps">이렇게 하세요</a></li><li><a href="#option">KT 옵션 고르기</a></li><li><a href="#form">양식 작성</a></li><li><a href="#fields">칸 설명</a></li><li><a href="#check">등록 전에 확인하세요</a></li><li><a href="#result">등록 결과</a></li><li><a href="#trouble">이럴 땐 이렇게</a></li></ul></li><li><a href="manual.html">고객등록 (수동)</a></li></ul><h2 class="ch3">개인 고객관리</h2><ul><li><a href="list.html">고객 목록</a></li><li><a href="detail.html">고객 상세 화면</a></li><li><a href="history.html">이력등록</a></li><li><a href="pay.html">입금요청</a></li><li><a href="biz.html">나이스 등록 · 회선 증설</a></li></ul><h2 class="ch4">조회 · 기타</h2><ul><li><a href="avail.html">인터넷 가용조회</a></li><li><a href="report.html">오류신고</a></li></ul><h2 class="ch5">부록</h2><ul><li><a href="forms.html">접수양식 모음</a></li><li><a href="carriers.html">통신사별 기준표</a></li><li><a href="messages.html">알림 문구별 해결법</a></li><li><a href="changes.html">변경 이력</a></li></ul></nav>
   <main class="doc" id="top">
 <header class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H6v16h12v-6M9 14l1-4 8-8 3 3-8 8z"/></svg><div><p class="where">고객등록</p><h1>자동 고객등록 (유심동판)</h1></div><p class="lead">유선과 같은 화면에서 업체를 통신사 유심으로 바꿔 등록합니다. 유선 고객을 먼저 등록한 뒤 진행합니다.</p><dl class="meta"><dt>메뉴 위치</dt><dd>고객관리 › 개인 고객관리 › 오른쪽 위 <span class="btn">자동고객등록</span></dd><dt>준비물</dt><dd>등록을 마친 유선 고객, 통신사별 유심 접수양식 <span class="cp"><button class="copy" type="button">KT 유심 양식 복사</button><textarea hidden readonly aria-hidden="true">● [ KT 유심 MNP 접수양식 ]
 (기존통신사) - KT (★UIT) **유심 7700 후납 안내완
@@ -105,13 +105,13 @@
 <section id="steps"><h2>이렇게 하세요</h2>
 <div class="stage"><h3><i>1</i>붙여넣기</h3><ol><li><b>업체</b>에서 통신사 유심을 고릅니다. SKT 유심과 SKB 유심은 같은 SK 유심 양식을 씁니다.</li><li><b>원문</b> 칸에 유심 접수양식을 붙여넣습니다.</li></ol></div>
 <div class="stage"><h3><i>2</i>빨간 칸 채우기</h3><ol><li><b>유선동판명의자</b>에 유선 고객명이 들어왔는지 확인합니다. 비어 있으면 똑같이 넣습니다.</li><li>상품 줄의 <b>옵션 · 약정 · 할인탭</b>을 고릅니다.</li><li>유치자지급이면 <b>지급처</b>를 눌러 바꿉니다.</li></ol></div>
-<div class="stage"><h3><i>3</i>등록</h3><ol><li>원문과 결과를 한 번 대조합니다. <a href="#check">확인할 것</a></li><li><span class="btn dark">선택한 N건 등록하기</span>를 누릅니다.</li><li><b>개인 고객관리</b>에 모바일 줄로 추가됐는지 확인합니다. 사은품 금액도 모바일 줄에 들어갑니다.</li></ol></div>
+<div class="stage"><h3><i>3</i>등록</h3><ol><li>원문과 결과를 한 번 대조합니다. <a href="#check">확인할 것</a></li><li><span class="btn dark">선택한 N건 등록하기</span>를 누릅니다.</li><li><b>개인 고객관리</b>에 <span class="w-mob">모바일 줄</span>로 추가됐는지 확인합니다. 사은품 금액도 <span class="w-mob">모바일 줄</span>에 들어갑니다.</li></ol></div>
 <div class="note"><h3>주의</h3><ul>
 <li><b>여러 건은 같은 통신사끼리만</b> 한 번에 등록할 수 있습니다. 통신사가 다르면 업체를 바꿔 따로 등록합니다.</li>
 <li>유선동판명의자는 유선을 등록할 때 쓴 고객명과 <b>글자 하나까지 같아야</b> 합니다. 이 이름으로 유선 고객과 묶입니다.</li></ul></div>
 </section>
 <section id="option"><h2>KT 옵션 고르기</h2>
-<table class="two"><thead><tr><th>KT 유심</th><th>고를 옵션</th></tr></thead><tbody>
+<table class="two"><thead><tr><th><span class="c-kt">KT</span> 유심</th><th>고를 옵션</th></tr></thead><tbody>
 <tr id="option-1"><th scope="row">유선 접수 없이 유심만 단독</th><td><b>단판</b></td></tr>
 <tr id="option-2"><th scope="row">유심1 (메인 유심)</th><td>유선상품에 맞는 <b>메인 동판</b><span class="sub">예: 동판-1G+TV(모든G↑)</span></td></tr>
 <tr id="option-3"><th scope="row">가족 유심 (메인 외)</th><td>개수에 따라 <b>가족동판1 · 가족동판2 · 가족동판3↑</b><span class="sub">메인을 뺀 3번째부터는 전부 가족동판3</span></td></tr>
@@ -167,7 +167,7 @@
 <tr id="trouble-4"><th scope="row">유선동판명의자가 노란 칸</th><td data-l="이유">양식에 유선 고객명을 적지 않았습니다.</td><td data-l="할 일">유선 고객명을 똑같이 넣습니다.</td></tr>
 <tr id="trouble-5"><th scope="row">유치자지급 건</th><td data-l="이유">유심 양식에는 지급처 항목이 없습니다.</td><td data-l="할 일">검토 화면의 지급처를 눌러 유치자지급으로 바꿉니다.</td></tr>
 <tr id="trouble-6"><th scope="row">예금주 조회 실패 팝업</th><td data-l="이유">자동이체 계좌가 예금주 조회를 통과하지 못했습니다.</td><td data-l="할 일">지로납부로 등록됐습니다. 팝업에 나온 고객의 계좌를 확인합니다.</td></tr>
-<tr id="trouble-7"><th scope="row">등록한 뒤 빠진 내용을 알게 됨</th><td data-l="이유">다시 등록할 필요는 없습니다.</td><td data-l="할 일">모바일 줄의 고객명을 눌러 <a href="history.html">이력등록</a> 상부요청으로 알립니다.</td></tr>
+<tr id="trouble-7"><th scope="row">등록한 뒤 빠진 내용을 알게 됨</th><td data-l="이유">다시 등록할 필요는 없습니다.</td><td data-l="할 일"><span class="w-mob">모바일 줄</span>의 고객명을 눌러 <a href="history.html">이력등록</a> 상부요청으로 알립니다.</td></tr>
 </tbody></table>
 </section>
 

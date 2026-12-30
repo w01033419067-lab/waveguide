@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="manual.css">
 <script>if(new URLSearchParams(location.search).get('view')==='panel')document.documentElement.className='panel';</script>
 </head>
-<body data-page="biz">
+<body data-page="biz" class="ch3">
 <!-- PREVIEW-ONLY:START --><div class="sample"><span><b>미리보기</b>입니다. 운영 페이지에는 아직 반영되지 않은 내용이 있을 수 있습니다.</span> <a href="demo.html">웹전산에 실린 모습 예시</a></div><!-- PREVIEW-ONLY:END -->
 <header class="top">
   <button class="menu" type="button" aria-expanded="false" aria-controls="toc">목차</button>
@@ -30,7 +30,7 @@
 </header>
 <nav class="jump" aria-label="이 화면 설명"></nav>
 <div class="wrap">
-  <nav class="toc" id="toc" aria-label="목차"><h2>시작하기</h2><ul><li><a href="start.html">기본 흐름과 용어</a></li><li><a href="menu.html">메뉴 구성</a></li></ul><h2>고객등록</h2><ul><li><a href="auto.html">자동 고객등록 (유선)</a></li><li><a href="usim.html">자동 고객등록 (유심동판)</a></li><li><a href="manual.html">고객등록 (수동)</a></li></ul><h2>개인 고객관리</h2><ul><li><a href="list.html">고객 목록</a></li><li><a href="detail.html">고객 상세 화면</a></li><li><a href="history.html">이력등록</a></li><li><a href="pay.html">입금요청</a></li><li><a href="biz.html" class="cur" aria-current="page">나이스 등록 · 회선 증설</a><ul><li><a href="#which">언제 필요한가요</a></li><li><a href="#ready">준비할 것</a></li><li><a href="#steps">요청 방법</a></li><li><a href="#trouble">이럴 땐 이렇게</a></li></ul></li></ul><h2>조회 · 기타</h2><ul><li><a href="avail.html">인터넷 가용조회</a></li><li><a href="report.html">오류신고</a></li></ul><h2>부록</h2><ul><li><a href="forms.html">접수양식 모음</a></li><li><a href="carriers.html">통신사별 기준표</a></li><li><a href="messages.html">알림 문구별 해결법</a></li><li><a href="changes.html">변경 이력</a></li></ul></nav>
+  <nav class="toc" id="toc" aria-label="목차"><h2 class="ch1">시작하기</h2><ul><li><a href="start.html">기본 흐름과 용어</a></li><li><a href="menu.html">메뉴 구성</a></li></ul><h2 class="ch2">고객등록</h2><ul><li><a href="auto.html">자동 고객등록 (유선)</a></li><li><a href="usim.html">자동 고객등록 (유심동판)</a></li><li><a href="manual.html">고객등록 (수동)</a></li></ul><h2 class="ch3">개인 고객관리</h2><ul><li><a href="list.html">고객 목록</a></li><li><a href="detail.html">고객 상세 화면</a></li><li><a href="history.html">이력등록</a></li><li><a href="pay.html">입금요청</a></li><li><a href="biz.html" class="cur" aria-current="page">나이스 등록 · 회선 증설</a><ul><li><a href="#which">언제 필요한가요</a></li><li><a href="#ready">준비할 것</a></li><li><a href="#steps">요청 방법</a></li><li><a href="#trouble">이럴 땐 이렇게</a></li></ul></li></ul><h2 class="ch4">조회 · 기타</h2><ul><li><a href="avail.html">인터넷 가용조회</a></li><li><a href="report.html">오류신고</a></li></ul><h2 class="ch5">부록</h2><ul><li><a href="forms.html">접수양식 모음</a></li><li><a href="carriers.html">통신사별 기준표</a></li><li><a href="messages.html">알림 문구별 해결법</a></li><li><a href="changes.html">변경 이력</a></li></ul></nav>
   <main class="doc" id="top">
 <header class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2 .8 3 2.700 3 5.500"/></svg><div><p class="where">개인 고객관리</p><h1>나이스 등록 · 회선 증설</h1></div><p class="lead">사업자 명의로 접수할 때 필요한 두 가지 처리입니다. 협력점이 직접 보내지 않고 <b>청약접수처에서 처리</b>합니다.</p></header><section id="which"><h2>언제 필요한가요</h2>
 <table class="two"><thead><tr><th>상황</th><th>필요한 처리</th></tr></thead><tbody>
@@ -50,7 +50,7 @@
 <p>나이스 등록인지 회선 증설인지 적고, 위의 서류와 내용을 함께 보냅니다.</p>
 <h3>상부요청으로 요청</h3>
 <ol class="plain">
-<li>개인 고객관리에서 <b>인터넷 줄</b>을 체크하고 맨 아래 <span class="btn">파일첨부</span>로 서류를 첨부합니다.</li>
+<li>개인 고객관리에서 <b><span class="w-net">인터넷 줄</span></b>을 체크하고 맨 아래 <span class="btn">파일첨부</span>로 서류를 첨부합니다.</li>
 <li>고객명을 누르고 맨 아래 이력 등록으로 내려갑니다.</li>
 <li>상담구분에서 <b>상부요청</b>을 고르고, 나이스 등록인지 회선 증설인지와 위의 내용을 적은 뒤 <span class="btn dark">등록</span>을 누릅니다.</li></ol>
 </section>

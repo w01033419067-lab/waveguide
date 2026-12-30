@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="manual.css">
 <script>if(new URLSearchParams(location.search).get('view')==='panel')document.documentElement.className='panel';</script>
 </head>
-<body data-page="forms">
+<body data-page="forms" class="ch5">
 <!-- PREVIEW-ONLY:START --><div class="sample"><span><b>미리보기</b>입니다. 운영 페이지에는 아직 반영되지 않은 내용이 있을 수 있습니다.</span> <a href="demo.html">웹전산에 실린 모습 예시</a></div><!-- PREVIEW-ONLY:END -->
 <header class="top">
   <button class="menu" type="button" aria-expanded="false" aria-controls="toc">목차</button>
@@ -30,7 +30,7 @@
 </header>
 <nav class="jump" aria-label="이 화면 설명"></nav>
 <div class="wrap">
-  <nav class="toc" id="toc" aria-label="목차"><h2>시작하기</h2><ul><li><a href="start.html">기본 흐름과 용어</a></li><li><a href="menu.html">메뉴 구성</a></li></ul><h2>고객등록</h2><ul><li><a href="auto.html">자동 고객등록 (유선)</a></li><li><a href="usim.html">자동 고객등록 (유심동판)</a></li><li><a href="manual.html">고객등록 (수동)</a></li></ul><h2>개인 고객관리</h2><ul><li><a href="list.html">고객 목록</a></li><li><a href="detail.html">고객 상세 화면</a></li><li><a href="history.html">이력등록</a></li><li><a href="pay.html">입금요청</a></li><li><a href="biz.html">나이스 등록 · 회선 증설</a></li></ul><h2>조회 · 기타</h2><ul><li><a href="avail.html">인터넷 가용조회</a></li><li><a href="report.html">오류신고</a></li></ul><h2>부록</h2><ul><li><a href="forms.html" class="cur" aria-current="page">접수양식 모음</a><ul><li><a href="#wired">유선 · OSS</a></li><li><a href="#usimform">유심동판</a></li><li><a href="#vocform">VOC 답변</a></li><li><a href="#request">요청</a></li></ul></li><li><a href="carriers.html">통신사별 기준표</a></li><li><a href="messages.html">알림 문구별 해결법</a></li><li><a href="changes.html">변경 이력</a></li></ul></nav>
+  <nav class="toc" id="toc" aria-label="목차"><h2 class="ch1">시작하기</h2><ul><li><a href="start.html">기본 흐름과 용어</a></li><li><a href="menu.html">메뉴 구성</a></li></ul><h2 class="ch2">고객등록</h2><ul><li><a href="auto.html">자동 고객등록 (유선)</a></li><li><a href="usim.html">자동 고객등록 (유심동판)</a></li><li><a href="manual.html">고객등록 (수동)</a></li></ul><h2 class="ch3">개인 고객관리</h2><ul><li><a href="list.html">고객 목록</a></li><li><a href="detail.html">고객 상세 화면</a></li><li><a href="history.html">이력등록</a></li><li><a href="pay.html">입금요청</a></li><li><a href="biz.html">나이스 등록 · 회선 증설</a></li></ul><h2 class="ch4">조회 · 기타</h2><ul><li><a href="avail.html">인터넷 가용조회</a></li><li><a href="report.html">오류신고</a></li></ul><h2 class="ch5">부록</h2><ul><li><a href="forms.html" class="cur" aria-current="page">접수양식 모음</a><ul><li><a href="#wired">유선 · OSS</a></li><li><a href="#usimform">유심동판</a></li><li><a href="#vocform">VOC 답변</a></li><li><a href="#request">요청</a></li></ul></li><li><a href="carriers.html">통신사별 기준표</a></li><li><a href="messages.html">알림 문구별 해결법</a></li><li><a href="changes.html">변경 이력</a></li></ul></nav>
   <main class="doc" id="top">
 <header class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/></svg><div><p class="where">부록</p><h1>접수양식 모음</h1></div><p class="lead">복사해서 바로 쓸 수 있는 양식입니다. 항목 이름을 바꾸거나 지우지 말고 빈칸만 채워 주세요.</p></header><section id="wired"><h2>유선 · OSS</h2>
 <div class="form" id="form-src-bigo"><div class="fh"><h3>유선 접수양식</h3><span class="cp"><button class="copy" type="button">양식 복사</button><textarea hidden readonly aria-hidden="true">●유치자 상호/성함/연락처:
@@ -168,7 +168,7 @@
 -해지희망일 :</pre></div>
 </section>
 <section id="usimform"><h2>유심동판</h2>
-<div class="form" id="form-f-kt"><div class="fh"><h3>KT 유심 MNP 접수양식</h3><span class="cp"><button class="copy" type="button">양식 복사</button><textarea hidden readonly aria-hidden="true">● [ KT 유심 MNP 접수양식 ]
+<div class="form" id="form-f-kt"><div class="fh"><h3><span class="c-kt">KT</span> 유심 MNP 접수양식</h3><span class="cp"><button class="copy" type="button">양식 복사</button><textarea hidden readonly aria-hidden="true">● [ KT 유심 MNP 접수양식 ]
 (기존통신사) - KT (★UIT) **유심 7700 후납 안내완
 
 ◈고객명 : 
@@ -203,7 +203,7 @@
 
 ◈ 유선 서비스번호 : 
 ◈ 결합 종류 :</pre></div>
-<div class="form" id="form-f-skt"><div class="fh"><h3>SK 유심 MNP 접수양식</h3><span class="cp"><button class="copy" type="button">양식 복사</button><textarea hidden readonly aria-hidden="true">● [ SK 유심 MNP 접수양식 ]
+<div class="form" id="form-f-skt"><div class="fh"><h3><span class="c-sk">SK</span> 유심 MNP 접수양식</h3><span class="cp"><button class="copy" type="button">양식 복사</button><textarea hidden readonly aria-hidden="true">● [ SK 유심 MNP 접수양식 ]
 (기존통신사)-SK *유심비 7700 후납 안내
 
 □고객명: 
@@ -242,7 +242,7 @@
 ♤ 유선 접수일자 : 
 ★ 결합종류 : 요즘가족결합
 ㄴ 추가결합 구성원 :</pre></div>
-<div class="form" id="form-f-lg"><div class="fh"><h3>LG 유심 MNP 접수양식</h3><span class="cp"><button class="copy" type="button">양식 복사</button><textarea hidden readonly aria-hidden="true">● [ LG 유심 MNP 접수양식 ]
+<div class="form" id="form-f-lg"><div class="fh"><h3><span class="c-lg">LG</span> 유심 MNP 접수양식</h3><span class="cp"><button class="copy" type="button">양식 복사</button><textarea hidden readonly aria-hidden="true">● [ LG 유심 MNP 접수양식 ]
 ■ 고객명 : 
 ■ 유선동판 명의자 : 
 ■ 주민번호 : 

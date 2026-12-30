@@ -32,7 +32,7 @@
 <tr data-n="5"><td><span class="no">5</span></td><th scope="row">고객등록</th><td><a href="manual.html">칸을 직접 채워 등록</a>합니다.</td></tr>
 <tr data-n="6"><td><span class="no">6</span></td><th scope="row">자동고객등록</th><td><a href="auto.html">양식을 붙여넣어 등록</a>합니다.</td></tr>
 <tr data-n="7"><td><span class="no">7</span></td><th scope="row">고객명</th><td>누르면 고객 정보와 <a href="history.html">이력등록</a>이 열립니다.</td></tr>
-<tr data-n="8"><td><span class="no">8</span></td><th scope="row">파일첨부</th><td>체크한 고객에게 서류를 첨부합니다.</td></tr>
+<tr data-n="8"><td><span class="no">8</span></td><th scope="row">파일첨부</th><td>체크한 고객에게 서류를 첨부합니다. 옆의 선택 · 적용 버튼은 협력점이 쓰지 않습니다.</td></tr>
 <tr data-n="9"><td><span class="no">9</span></td><th scope="row">입금요청(협력점)</th><td>체크한 고객의 <a href="pay.html">사은품 입금을 요청</a>합니다.</td></tr>
 </tbody></table>
 </section>
@@ -40,10 +40,15 @@
 <p>웨이브넷이 회신을 요청하거나 VOC를 전달하면 그 고객이 <b>목록 맨 위로 올라오고 배경색</b>이 칠해집니다.</p>
 <div class="pic"><div class="shot" style="max-width:564px"><img src="../../assets/manual/list-reply.png" width="564" height="203" alt="배경색이 칠해져 목록 위로 올라온 고객들. 고객명과 날짜는 가림"><button class="open" type="button" aria-label="그림 크게 보기"></button></div>
 </div>
-<p class="cap">웨이브넷 화면에서 가져온 예시입니다. 협력점 화면은 표시 이름과 칸 순서가 다를 수 있습니다.</p>
+<p class="cap">웨이브넷 화면에서 가져온 예시입니다. 배경색은 협력점 화면에서도 같고, 표시 이름과 칸 순서는 다를 수 있습니다.</p>
+<table class="two"><thead><tr><th>배경색</th><th>뜻</th></tr></thead><tbody>
+<tr id="reply-1"><th scope="row"><span class="sw" style="background:#f6a8d0"></span>분홍</th><td>VOC가 전달된 고객. <a href="history.html#voc">VOC 답변</a>으로 답합니다.</td></tr>
+<tr id="reply-2"><th scope="row"><span class="sw" style="background:#f3f684"></span>노랑</th><td>웨이브넷이 회신을 요청한 고객. <a href="history.html#which">회신답변</a>으로 답합니다.</td></tr>
+</tbody></table>
+<h3>모아 보기</h3>
 <table class="two"><thead><tr><th>보고 싶은 것</th><th>누를 버튼</th></tr></thead><tbody>
-<tr id="reply-1"><th scope="row">회신이 떠 있는 고객만</th><td><span class="btn">회신목록</span></td></tr>
-<tr id="reply-2"><th scope="row">회신이 떠 있는 고객을 뺀 나머지</th><td><span class="btn">회신숨김</span></td></tr>
+<tr id="reply-3"><th scope="row">회신이 떠 있는 고객만</th><td><span class="btn">회신목록</span></td></tr>
+<tr id="reply-4"><th scope="row">회신이 떠 있는 고객을 뺀 나머지</th><td><span class="btn">회신숨김</span></td></tr>
 </tbody></table>
 <div class="info"><p>답변은 고객명을 눌러 <a href="history.html#which">이력등록</a>에서 합니다.</p></div>
 </section>
